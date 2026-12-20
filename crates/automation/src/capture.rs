@@ -100,24 +100,30 @@ impl Automation {
             out["files"] = json!([{ "path": target.to_string_lossy(), "bytes": bytes.len(), "pages": pages.len(), "format": format.label() }]);
             return Ok(out);
         }
-        let mut rasters = Vec::new();
-        for p in &plan.images {
-            rasters.push(capture::render(&src, p, spec.annotations, spec.transparent, &cancel, |_, _| {}).map_err(fail)?);
-        }
+        // One page's pixels at a time: each raster is encoded and written (or added to the image
+        // PDF, PNG-encoded) as soon as it is drawn, then dropped.
+        let draw = |p: &capture::PlannedImage| capture::render(&src, p, spec.annotations, spec.transparent, &cancel, |_, _| {}).map_err(fail);
         let mut files = Vec::new();
         if let CaptureFormat::Pdf(PdfOutput::Image(layout)) = format {
-            let bytes = capture::image_pdf(&rasters, layout, &stem).map_err(fail)?;
+            let mut pdf = capture::ImagePdfBuilder::new(layout, &stem);
+            for p in &plan.images {
+                pdf.add(&draw(p)?).map_err(fail)?;
+            }
+            let bytes = pdf.finish().map_err(fail)?;
             write_atomic(&target, &bytes)?;
             files.push(json!({ "path": target.to_string_lossy(), "bytes": bytes.len(), "format": format.label(), "image_based": true }));
-        } else if rasters.len() == 1 && !target.is_dir() {
-            let r = &rasters[0];
-            let bytes = capture::encode(r, format).map_err(fail)?;
+        } else if let [p] = plan.images.as_slice()
+            && !target.is_dir()
+        {
+            let r = draw(p)?;
+            let bytes = capture::encode(&r, format).map_err(fail)?;
             write_atomic(&target, &bytes)?;
             files.push(image_info(&target.to_string_lossy(), &bytes, r.width, r.height, r.dpi, format));
         } else {
             std::fs::create_dir_all(&target).map_err(|e| failed(format!("{}: {e}", target.display())))?;
-            for (p, r) in plan.images.iter().zip(&rasters) {
-                let bytes = capture::encode(r, format).map_err(fail)?;
+            for p in &plan.images {
+                let r = draw(p)?;
+                let bytes = capture::encode(&r, format).map_err(fail)?;
                 let path = child(&target, &format!("{stem}_page_{}.{}", p.page + 1, format.extension()));
                 write_atomic(&path, &bytes)?;
                 files.push(image_info(&path.to_string_lossy(), &bytes, r.width, r.height, r.dpi, format));

@@ -3420,4 +3420,34 @@ mod tests {
         }
         let _ = std::fs::remove_dir_all(&dir);
     }
+
+    /// `page_capture` writes each page as it is drawn (and an image PDF of every page), inside the
+    /// root only (security audit, Dec 2026).
+    #[test]
+    fn page_capture_writes_every_page_inside_the_root() {
+        let dir = std::env::temp_dir().join(format!("folioscope-capture-tool-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("three.pdf"), numbered_pages(3)).unwrap();
+        let mut a = Automation::new().with_root(&dir).unwrap();
+        let doc = json(&mut a, "doc_open", json!({ "path": "three.pdf" }))["doc"].clone();
+
+        let files = json(&mut a, "page_capture", json!({ "doc": doc, "pages": [1, 2, 3], "dpi": 72, "out": "pages" }));
+        assert_eq!(files["files"].as_array().map(Vec::len), Some(3), "{files}");
+        for n in 1..=3 {
+            let png = std::fs::read(dir.join("pages").join(format!("three_page_{n}.png"))).unwrap();
+            assert!(png.starts_with(b"\x89PNG"), "page {n}");
+        }
+
+        let pdf =
+            json(&mut a, "page_capture", json!({ "doc": doc, "pages": [1, 2, 3], "dpi": 72, "format": "pdf", "pdf": "image", "out": "all.pdf" }));
+        assert_eq!(pdf["files"][0]["image_based"], true, "{pdf}");
+        let bytes = std::fs::read(dir.join("all.pdf")).unwrap();
+        let d = pdfkraft_cos::Document::open(Arc::new(bytes)).unwrap();
+        assert_eq!(pdfkraft_organize::page_count(&d).ok(), Some(3));
+
+        assert!(a.call("page_capture", &json!({ "doc": doc, "dpi": 72, "out": "../outside.png" })).is_err());
+        assert!(!dir.parent().unwrap().join("outside.png").exists());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }
