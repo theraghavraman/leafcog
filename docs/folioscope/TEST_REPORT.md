@@ -101,7 +101,7 @@ See [PARITY.md](PARITY.md): 14 of 14 engine checks and 6 of 6 window checks pass
 - A region exported as a vector PDF sets the page's media and crop boxes to the region: content outside is hidden, not removed (it is still in the file).
 - Lossy WebP uses libwebp (C, compiled from source); the web build offers lossless WebP only.
 - The extension captures pages that scroll as a whole window; pages that scroll inside an inner element fall back to the visible area, labelled partial. Its WebP output is Chrome's lossy encoder; PNG and TIFF are lossless.
-- The start-up update check is off: Folioscope has no release feed of its own. Help ▸ Check for updates still asks upstream's release list for Folioscope assets and finds none.
+- Folioscope has no update check: Help ▸ Check for updates and the check at start were removed. New versions are installed from the Releases page (Help ▸ Folioscope releases).
 - The crate, package and binary names (`pdfkraft-*`, `pdfkraft`, `pdfkraft-cli`) are upstream's, kept so upstream changes merge; the bundle is Folioscope.app with executable Folioscope.
 - The name Folioscope was not checked for trademarks.
 - The macOS DMG opens with Finder's default window until `dmg-layout.DS_Store` is regenerated for the Folioscope volume (`packaging/macos/dmg/README.md`); the new Folioscope background picture is in place. Drag-to-install works either way.

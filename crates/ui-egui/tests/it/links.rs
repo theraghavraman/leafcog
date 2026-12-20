@@ -29,6 +29,7 @@ fn github_button_in_the_top_bar_opens_the_repository() {
 #[test]
 fn home_screen_links() {
     for (label, url) in [
+        ("Folioscope releases", "https://github.com/theraghavraman/folioscope/releases"),
         ("Source code (PDFKraft, upstream)", links::GITHUB),
         ("PDFKraft issues (upstream)", "https://github.com/kompheak7711/PDFKraft/issues"),
         ("PDFKraft releases (upstream)", "https://github.com/kompheak7711/PDFKraft/releases"),

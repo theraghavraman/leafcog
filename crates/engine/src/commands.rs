@@ -399,11 +399,11 @@ pub const COMMANDS: &[CommandSpec] = &[
     c("page.split", "Split document…", PAGES, None, Assembly, "scissors"),
     c("page.number", "Number pages…", PAGES, None, Assembly, "hash"),
     c("help.shortcuts", "Keyboard shortcuts", HELP, None, Nothing, "circle-help"),
+    c("help.folioscope_releases", "Folioscope releases", HELP, None, Nothing, "file-down"),
     c("help.github", "Source code (PDFKraft, upstream)", HELP, None, Nothing, "code-xml"),
     c("help.issues", "PDFKraft issues (upstream)", HELP, None, Nothing, "circle-help"),
     c("help.releases", "PDFKraft releases (upstream)", HELP, None, Nothing, "globe"),
     c("help.upstream", "Based on PdfCraft", HELP, None, Nothing, "external-link"),
-    c("help.check_updates", "Check for updates…", HELP, None, Nothing, "cloud"),
     c("help.about", "About Folioscope", HELP, None, Nothing, "info"),
 ];
 

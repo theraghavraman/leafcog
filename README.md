@@ -58,6 +58,9 @@ the web (wasm) and the Folioscope Capture extension are on the
 built by the **Build apps** workflow (`.github/workflows/build.yml`), which can also be run by hand
 from the Actions tab.
 
+Folioscope has no update check. To update, install the latest build from the Releases page
+(Help ▸ Folioscope releases in the app).
+
 ## Build
 
 Rust 1.95 or later.
