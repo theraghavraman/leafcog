@@ -50,6 +50,14 @@ upscaled.
 the tab you are viewing, preview it with its real pixel dimensions, and save it locally, or send it
 to the workbench. See [extension/README.md](extension/README.md).
 
+## Download
+
+Prebuilt, unsigned builds for macOS (universal), Windows (x64, arm64), Linux (x86_64, aarch64),
+the web (wasm) and the Folioscope Capture extension are on the
+[Releases page](https://github.com/theraghavraman/folioscope/releases). Every `vX.Y.Z` tag is
+built by the **Build apps** workflow (`.github/workflows/build.yml`), which can also be run by hand
+from the Actions tab.
+
 ## Build
 
 Rust 1.95 or later.
