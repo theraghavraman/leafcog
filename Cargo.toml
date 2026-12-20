@@ -5,7 +5,7 @@ exclude = ["vendor"]
 default-members = ["crates/*", "apps/pdfkraft", "apps/pdfkraft-cli", "xtask"]
 
 [workspace.package]
-version = "0.14.1"
+version = "0.14.2"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
@@ -21,39 +21,39 @@ craft-print = { git = "https://github.com/storytold/craft-libs", version = "0.1.
 # Whether a path stored in a document may be opened (GoToR link targets).
 craft-docpath = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "82a24b006eefa036b43c09a67fb9a3fbd17ffe63" }
 # internal
-pdfkraft-geom = { path = "crates/geom", version = "0.14.1" }
-pdfkraft-filters = { path = "crates/filters", version = "0.14.1" }
-pdfkraft-cos = { path = "crates/cos", version = "0.14.1" }
-pdfkraft-crypt = { path = "crates/crypt", version = "0.14.1" }
-pdfkraft-organize = { path = "crates/organize", version = "0.14.1" }
-pdfkraft-measure = { path = "crates/measure", version = "0.14.1" }
-pdfkraft-annot = { path = "crates/annot", version = "0.14.1" }
-pdfkraft-audit = { path = "crates/audit", version = "0.14.1" }
-pdfkraft-fonts = { path = "crates/fonts", version = "0.14.1" }
-pdfkraft-model = { path = "crates/model", version = "0.14.1" }
-pdfkraft-content = { path = "crates/content", version = "0.14.1" }
-pdfkraft-redact = { path = "crates/redact", version = "0.14.1" }
-pdfkraft-print = { path = "crates/print", version = "0.14.1" }
-pdfkraft-xfdf = { path = "crates/xfdf", version = "0.14.1" }
-pdfkraft-sign = { path = "crates/sign", version = "0.14.1" }
-pdfkraft-optimize = { path = "crates/optimize", version = "0.14.1" }
-pdfkraft-a11y = { path = "crates/a11y", version = "0.14.1" }
-pdfkraft-oracle = { path = "crates/oracle", version = "0.14.1" }
-pdfkraft-testkit = { path = "crates/testkit", version = "0.14.1" }
-pdfkraft-ocr = { path = "crates/ocr", version = "0.14.1" }
-pdfkraft-js = { path = "crates/js", version = "0.14.1" }
-pdfkraft-compare = { path = "crates/compare", version = "0.14.1" }
-pdfkraft-preflight = { path = "crates/preflight", version = "0.14.1" }
-pdfkraft-export = { path = "crates/export", version = "0.14.1" }
-pdfkraft-edit = { path = "crates/edit", version = "0.14.1" }
-pdfkraft-create = { path = "crates/create", version = "0.14.1" }
-pdfkraft-forms = { path = "crates/forms", version = "0.14.1" }
-pdfkraft-xfa = { path = "crates/xfa", version = "0.14.1" }
-pdfkraft-render = { path = "crates/render", version = "0.14.1" }
-pdfkraft-engine = { path = "crates/engine", version = "0.14.1" }
-pdfkraft-platform = { path = "crates/platform", version = "0.14.1" }
-pdfkraft-ui-egui = { path = "crates/ui-egui", version = "0.14.1" }
-pdfkraft-automation = { path = "crates/automation", version = "0.14.1", default-features = false }
+pdfkraft-geom = { path = "crates/geom", version = "0.14.2" }
+pdfkraft-filters = { path = "crates/filters", version = "0.14.2" }
+pdfkraft-cos = { path = "crates/cos", version = "0.14.2" }
+pdfkraft-crypt = { path = "crates/crypt", version = "0.14.2" }
+pdfkraft-organize = { path = "crates/organize", version = "0.14.2" }
+pdfkraft-measure = { path = "crates/measure", version = "0.14.2" }
+pdfkraft-annot = { path = "crates/annot", version = "0.14.2" }
+pdfkraft-audit = { path = "crates/audit", version = "0.14.2" }
+pdfkraft-fonts = { path = "crates/fonts", version = "0.14.2" }
+pdfkraft-model = { path = "crates/model", version = "0.14.2" }
+pdfkraft-content = { path = "crates/content", version = "0.14.2" }
+pdfkraft-redact = { path = "crates/redact", version = "0.14.2" }
+pdfkraft-print = { path = "crates/print", version = "0.14.2" }
+pdfkraft-xfdf = { path = "crates/xfdf", version = "0.14.2" }
+pdfkraft-sign = { path = "crates/sign", version = "0.14.2" }
+pdfkraft-optimize = { path = "crates/optimize", version = "0.14.2" }
+pdfkraft-a11y = { path = "crates/a11y", version = "0.14.2" }
+pdfkraft-oracle = { path = "crates/oracle", version = "0.14.2" }
+pdfkraft-testkit = { path = "crates/testkit", version = "0.14.2" }
+pdfkraft-ocr = { path = "crates/ocr", version = "0.14.2" }
+pdfkraft-js = { path = "crates/js", version = "0.14.2" }
+pdfkraft-compare = { path = "crates/compare", version = "0.14.2" }
+pdfkraft-preflight = { path = "crates/preflight", version = "0.14.2" }
+pdfkraft-export = { path = "crates/export", version = "0.14.2" }
+pdfkraft-edit = { path = "crates/edit", version = "0.14.2" }
+pdfkraft-create = { path = "crates/create", version = "0.14.2" }
+pdfkraft-forms = { path = "crates/forms", version = "0.14.2" }
+pdfkraft-xfa = { path = "crates/xfa", version = "0.14.2" }
+pdfkraft-render = { path = "crates/render", version = "0.14.2" }
+pdfkraft-engine = { path = "crates/engine", version = "0.14.2" }
+pdfkraft-platform = { path = "crates/platform", version = "0.14.2" }
+pdfkraft-ui-egui = { path = "crates/ui-egui", version = "0.14.2" }
+pdfkraft-automation = { path = "crates/automation", version = "0.14.2", default-features = false }
 
 # pdf
 hayro = "0.7.1"
