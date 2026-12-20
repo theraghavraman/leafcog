@@ -10,6 +10,9 @@ pub const APP: &str = "PDFKraft";
 pub const GITHUB: &str = "https://github.com/kompheak7711/PDFKraft";
 pub const ISSUES: &str = "https://github.com/kompheak7711/PDFKraft/issues";
 pub const RELEASES: &str = "https://github.com/kompheak7711/PDFKraft/releases";
+/// Where Folioscope's builds are published. The app has no update check: new versions are
+/// installed from here.
+pub const FOLIOSCOPE_RELEASES: &str = "https://github.com/theraghavraman/folioscope/releases";
 /// The project PDFKraft is a fork of (MIT OR Apache-2.0), credited in the About dialog.
 pub const UPSTREAM: &str = "https://github.com/storytold/pdfcraft";
 
@@ -25,6 +28,7 @@ pub struct Link {
 
 /// In the order they are shown. GitHub comes first: issues, downloads and the source live there.
 pub const LINKS: &[Link] = &[
+    Link { command: "help.folioscope_releases", label: "Folioscope releases", url: FOLIOSCOPE_RELEASES, icon: "file-down" },
     Link { command: "help.github", label: "Source code (PDFKraft, upstream)", url: GITHUB, icon: "code-xml" },
     Link { command: "help.issues", label: "PDFKraft issues (upstream)", url: ISSUES, icon: "circle-help" },
     Link { command: "help.releases", label: "PDFKraft releases (upstream)", url: RELEASES, icon: "globe" },
