@@ -102,6 +102,9 @@ pub struct CaptureDraft {
     preview: PreviewCache,
     /// Where a drag on the preview started (fractions of the page).
     drag_from: Option<Pos2>,
+    /// The page the capture was asked for from (the page's menu or the selection bar); `None`
+    /// is the page being viewed.
+    pub page: Option<usize>,
 }
 
 impl Default for CaptureDraft {
@@ -122,6 +125,7 @@ impl Default for CaptureDraft {
             paper: Paper::A4,
             preview: PreviewCache(None),
             drag_from: None,
+            page: None,
         }
     }
 }
@@ -192,7 +196,7 @@ fn danger() -> Color32 {
 /// The dialog body: (export, close).
 pub(crate) fn body(ui: &mut egui::Ui, app: &mut PDFKraftApp, t: &Tokens) -> (bool, bool) {
     let Some((i, id)) = app.active_ids() else { return (false, true) };
-    let current = app.views.get(i).map(|v| v.current).unwrap_or(0);
+    let current = app.capture_draft.page.or_else(|| app.views.get(i).map(|v| v.current)).unwrap_or(0);
     let Some(doc) = app.session.get(id) else { return (false, true) };
     let count = doc.info.pages.len();
     let sizes: Vec<(f32, f32)> = doc.info.pages.iter().map(|p| (p.width, p.height)).collect();
@@ -535,6 +539,23 @@ fn run(
 }
 
 impl PDFKraftApp {
+    /// Open Capture and Export on page `page` (0-based): the whole page, or `area` (view space,
+    /// [x0, y0, x1, y1] in displayed points) as a region, as the page's menu and the selection
+    /// bar ask. The rest of the dialog keeps the last choices.
+    pub fn open_capture_at(&mut self, page: usize, area: Option<[f32; 4]>) {
+        let d = &mut self.capture_draft;
+        d.page = Some(page);
+        match area {
+            Some([x0, y0, x1, y1]) => {
+                d.scope = Scope::Region;
+                d.region =
+                    Some(Region { x: f64::from(x0.min(x1)), y: f64::from(y0.min(y1)), w: f64::from((x1 - x0).abs()), h: f64::from((y1 - y0).abs()) });
+            }
+            None => d.scope = Scope::Page,
+        }
+        self.dialog = Some(crate::Dialog::Capture);
+    }
+
     /// Start the capture the dialog describes.
     pub(crate) fn start_capture(&mut self) {
         if self.capture_job.is_some() || !self.commit_form_typing() {
@@ -544,7 +565,7 @@ impl PDFKraftApp {
         if !self.may_copy(id) {
             return;
         }
-        let current = self.views.get(i).map(|v| v.current).unwrap_or(0);
+        let current = self.capture_draft.page.or_else(|| self.views.get(i).map(|v| v.current)).unwrap_or(0);
         let Some(doc) = self.session.get(id) else { return };
         let count = doc.info.pages.len();
         let sizes: Vec<(f32, f32)> = doc.info.pages.iter().map(|p| (p.width, p.height)).collect();

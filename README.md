@@ -22,6 +22,9 @@ and are kept so upstream changes still merge; the app, its window, its bundle, i
 
 ### Capture and Export (File ▸ Capture and Export…, ⇧⌘E / Ctrl+Shift+E)
 
+- **Where, while reading:** the camera beside Print at the top, the camera on the page bar at the
+  right (Read mode too), right-click on a page ▸ Capture this page… / Capture selected area…, or
+  Capture… on the bar that appears over selected text.
 - **What:** the current page, a region you drag on the preview, or a page range.
 - **Resolution:** 150, 300 or 600 dpi presets, a custom dpi (18–2400), or custom pixel dimensions
   (aspect kept). The output size in pixels is shown before anything is rendered.

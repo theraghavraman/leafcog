@@ -529,6 +529,9 @@ pub struct DocView {
     /// The selection whose action bar was closed by its Copy button: the bar stays hidden
     /// until the selection changes, as it does once a markup button consumes the selection.
     actions_dismissed: Option<Selection>,
+    /// Capture and Export asked for from the page itself (the selection bar or the page's menu):
+    /// the page and, for a selection, its bounding box in view space. The app opens the dialog.
+    pub capture_request: Option<(usize, Option<[f32; 4]>)>,
     /// The drag in progress started a text selection: the wheel scrolls the page during it
     /// (#721), which egui's scroll area refuses while anything is dragged.
     selection_drag: bool,
@@ -869,6 +872,7 @@ impl DocView {
             selection: None,
             all_text: false,
             actions_dismissed: None,
+            capture_request: None,
             selection_drag: false,
             clicks: 0,
             last_press_time: 0.0,
@@ -1436,6 +1440,17 @@ impl DocView {
         let s = self.selection?;
         let t = self.texts.get(&s.page)?;
         Some(s.text(t)).filter(|x| !x.is_empty())
+    }
+
+    /// The page of the text selection and the box around every selected piece, in view space
+    /// (displayed points, y down), which is how Capture and Export reads a region.
+    pub fn selection_bounds(&self) -> Option<(usize, [f32; 4])> {
+        let s = self.selection?;
+        let rects = s.rects(self.texts.get(&s.page)?);
+        let mut it = rects.iter();
+        let first = *it.next()?;
+        let b = it.fold(first, |b, r| [b[0].min(r[0]), b[1].min(r[1]), b[2].max(r[2]), b[3].max(r[3])]);
+        Some((s.page, b))
     }
 
     pub fn thumb(&self, page: usize) -> Option<&TextureHandle> {
@@ -4255,6 +4270,19 @@ pub fn document_area(app: &mut PDFKraftApp, index: usize, ui: &mut egui::Ui) {
                     ui.close();
                 }
                 ui.separator();
+                // Capture and Export from the page being read: the page under the pointer, or the
+                // selected words' area.
+                let page = view.comments.context_at.map_or(view.current, |(page, _)| page);
+                if ui.add_enabled(can_copy, egui::Button::new(tl!("Capture this page…"))).clicked() {
+                    view.capture_request = Some((page, None));
+                    ui.close();
+                }
+                let area = view.selection_bounds();
+                if ui.add_enabled(can_copy && area.is_some(), egui::Button::new(tl!("Capture selected area…"))).clicked() {
+                    view.capture_request = area.map(|(page, b)| (page, Some(b)));
+                    ui.close();
+                }
+                ui.separator();
             }
             // Over a picture (and no comment): Copy Image, as in Acrobat's page menu.
             let mut copy_image = None;
@@ -4676,6 +4704,9 @@ pub fn document_area(app: &mut PDFKraftApp, index: usize, ui: &mut egui::Ui) {
     if copy_selected {
         app.execute("edit.copy");
     }
+    if let Some((page, area)) = app.views[index].capture_request.take() {
+        app.open_capture_at(page, area);
+    }
     // Read mode hides the tools (#2646), and full screen is the page and nothing else (#1459);
     // the quick tools come back with the window.
     if app.mode != crate::Mode::Read && !app.full_screen {
@@ -4692,6 +4723,7 @@ enum SelectionAction {
     Markup(comments::CommentTool),
     Replace,
     Copy,
+    Capture,
 }
 
 /// Actions on an existing text selection, next to the selected words.
@@ -4747,6 +4779,13 @@ fn selection_actions(
                     if ui.add_enabled(can_copy, egui::Button::new(tl!("Copy"))).clicked() {
                         chosen = Some(SelectionAction::Copy);
                     }
+                    if ui
+                        .add_enabled(can_copy, egui::Button::new(tl!("Capture…")))
+                        .on_hover_text(tl!("Save the selected area as a high-quality image or PDF"))
+                        .clicked()
+                    {
+                        chosen = Some(SelectionAction::Capture);
+                    }
                 });
             });
         },
@@ -4756,6 +4795,12 @@ fn selection_actions(
         // Copying closes the bar but keeps the words selected, for ⌘C or a second action.
         view.actions_dismissed = Some(selection);
         return true;
+    }
+    if let SelectionAction::Capture = action {
+        // The dialog opens on the selected area; the words stay selected behind it.
+        view.capture_request = view.selection_bounds().map(|(page, b)| (page, Some(b)));
+        view.actions_dismissed = Some(selection);
+        return false;
     }
     let Some((page, quads)) = view.selection_quads(info) else { return false };
     let last = quads.last().copied().unwrap_or_default();
@@ -4785,8 +4830,8 @@ fn selection_actions(
                 author: prefs.author.clone(),
             }));
         }
-        // Copy is dispatched through the app after the view borrow ends.
-        SelectionAction::Copy => {}
+        // Copy and Capture are dispatched through the app after the view borrow ends.
+        SelectionAction::Copy | SelectionAction::Capture => {}
     }
     false
 }
