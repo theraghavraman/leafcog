@@ -417,7 +417,11 @@ impl PDFKraftApp {
                 self.apply_edit(Edit::RemoveMarks { kind });
             }
             "export.image" => self.dialog = Some(Dialog::Export(crate::export_ui::ExportKind::Image)),
-            "export.capture" => self.dialog = Some(Dialog::Capture),
+            "export.capture" => {
+                // From the menu or the shortcut: the page being viewed.
+                self.capture_draft.page = None;
+                self.dialog = Some(Dialog::Capture);
+            }
             "page.import_capture" => self.import_capture_dialog(),
             "export.text" => self.dialog = Some(Dialog::Export(crate::export_ui::ExportKind::Text)),
             "a11y.check" => self.start_accessibility_check(),

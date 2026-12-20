@@ -528,6 +528,12 @@ pub fn mode_bar(app: &mut PDFKraftApp, ui: &mut egui::Ui) {
                         if print.clicked() {
                             app.run_command("print.dialog");
                         }
+                        // Capture and Export sits beside Print: the page, an area or pages, at
+                        // high resolution (it shows in Read mode too, where the tool bars don't).
+                        let tip = crate::commands::command_tip(ui.ctx(), tl!("Capture and Export ({key})"), "export.capture");
+                        if icons::button(ui, "camera", 32.0, false, &tip).clicked() {
+                            app.run_command("export.capture");
+                        }
                         let tip = crate::commands::command_tip(ui.ctx(), tl!("Save ({key})"), "file.save");
                         if icons::button(ui, "save", 32.0, false, &tip).clicked() {
                             app.run_command("file.save");
@@ -683,6 +689,7 @@ pub fn right_rail(app: &mut PDFKraftApp, ui: &mut egui::Ui) {
     items.push(item(RightPanel::Tags, "tag", "Tags", None));
     let view = &mut app.views[index];
     let mut page_display = None;
+    let mut capture = false;
     let rail = Rail::new(egui::Id::unique("rail"))
         .edge(Edge::End)
         .frame(egui::Frame::NONE.fill(t.chrome).inner_margin(egui::Margin::symmetric(6, 8)).stroke(Stroke::new(1.0, t.divider)))
@@ -809,6 +816,13 @@ pub fn right_rail(app: &mut PDFKraftApp, ui: &mut egui::Ui) {
                     }
                     view.page_input = view.current_page_label(labels.get(view.current).map(String::as_str));
                 }
+                // Capture and Export of the page being read, in every mode (Read mode hides the
+                // tool bars, so this is where reading finds it).
+                ui.add_space(6.0);
+                let tip = crate::commands::command_tip(ui.ctx(), tl!("Capture and Export this page ({key})"), "export.capture");
+                if icons::button(ui, "camera", 32.0, false, &tip).clicked() {
+                    capture = true;
+                }
             });
         });
     match rail.request {
@@ -818,6 +832,9 @@ pub fn right_rail(app: &mut PDFKraftApp, ui: &mut egui::Ui) {
     }
     if let Some(id) = page_display {
         app.execute(id);
+    }
+    if capture {
+        app.execute("export.capture");
     }
 }
 
