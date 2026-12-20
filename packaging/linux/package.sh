@@ -26,7 +26,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=io.github.kompheak7711.pdfkraft
+APP_ID=io.folioscope.Folioscope
 
 SKIP_BUILD=0
 FORMATS="appimage deb rpm tar cli"

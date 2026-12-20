@@ -18,6 +18,7 @@ pub mod build_info;
 pub mod camera;
 pub mod camera_clean;
 pub mod camera_edges;
+pub mod capture;
 pub mod catalog;
 pub mod commands;
 pub mod compare;

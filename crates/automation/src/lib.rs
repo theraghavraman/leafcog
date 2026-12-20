@@ -16,6 +16,7 @@
 
 mod a11y;
 mod batch;
+mod capture;
 mod comments;
 mod content;
 mod conventions;
@@ -800,6 +801,9 @@ impl Automation {
                 summary(self.session.get(new).ok_or_else(|| failed("the document vanished"))?)
             }
             "doc_export_images" | "doc_export_text" | "doc_export_all_images" => self.export(name, &a)?,
+            "page_capture" => self.page_capture(&a)?,
+            "image_export" => self.image_export(&a)?,
+            "page_import_capture" => self.page_import_capture(&a)?,
             "doc_header_footer" | "doc_watermark" | "doc_background" | "doc_remove_marks" => self.marks(name, &a)?,
             "doc_unprotect" => {
                 let mut out = self.apply(&a, Edit::RemoveProtection)?;
@@ -2461,6 +2465,11 @@ impl Args<'_> {
     }
     fn ints(&self, key: &str) -> Result<Vec<i64>> {
         self.opt_ints(key)?.ok_or_else(|| Self::missing(key))
+    }
+    fn opt_nums(&self, key: &str) -> Result<Option<Vec<f64>>> {
+        let Some(v) = self.get(key) else { return Ok(None) };
+        let arr = v.as_array().ok_or_else(|| Self::wrong(key, "an array of numbers"))?;
+        arr.iter().map(|x| x.as_f64().filter(|f| f.is_finite()).ok_or_else(|| Self::wrong(key, "an array of numbers"))).collect::<Result<Vec<_>>>().map(Some)
     }
     fn opt_ints(&self, key: &str) -> Result<Option<Vec<i64>>> {
         let Some(v) = self.get(key) else { return Ok(None) };

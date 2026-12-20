@@ -11,7 +11,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 LINUX="$ROOT/packaging/linux"
-APP_ID=io.github.kompheak7711.pdfkraft
+APP_ID=io.folioscope.Folioscope
 
 SKIP_BUILD=0
 while [[ $# -gt 0 ]]; do

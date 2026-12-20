@@ -602,9 +602,9 @@ mod tests {
     // The bundle id must match the app id the binary uses; renames change both (#174).
     #[test]
     fn macos_bundle_id_matches_app_id() {
-        assert!(read("packaging/macos/Info.plist.in").contains("<string>io.github.kompheak7711.pdfkraft</string>"), "bundle id");
+        assert!(read("packaging/macos/Info.plist.in").contains("<string>io.folioscope.Folioscope</string>"), "bundle id");
         let main = read("apps/pdfkraft/src/main.rs");
-        assert!(main.contains(r#"const APP_ID: &str = "io.github.kompheak7711.pdfkraft""#), "APP_ID drifted from the bundle id");
+        assert!(main.contains(r#"const APP_ID: &str = "io.folioscope.Folioscope""#), "APP_ID drifted from the bundle id");
     }
 
     // Committed file with `<!-- -->` comments stripped, so a commented-out claim cannot pass.

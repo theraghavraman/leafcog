@@ -1,14 +1,14 @@
 [Desktop Entry]
 Type=Application
-Name=PDFKraft
+Name=Folioscope
 GenericName=PDF Editor
-Comment=Read, organize, combine, split and secure PDFs
+Comment=Read, organize and edit PDFs, and capture pages in high quality
 Exec=pdfkraft %U
 TryExec=pdfkraft
-Icon=io.github.kompheak7711.pdfkraft
+Icon=io.folioscope.Folioscope
 Terminal=false
 StartupNotify=true
-StartupWMClass=io.github.kompheak7711.pdfkraft
+StartupWMClass=io.folioscope.Folioscope
 Categories=Office;Viewer;
 Keywords=pdf;viewer;editor;annotate;sign;forms;merge;split;
 MimeType=application/pdf;

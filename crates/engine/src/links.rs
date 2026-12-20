@@ -25,7 +25,7 @@ pub struct Link {
 
 /// In the order they are shown. GitHub comes first: issues, downloads and the source live there.
 pub const LINKS: &[Link] = &[
-    Link { command: "help.github", label: "PDFKraft on GitHub", url: GITHUB, icon: "code-xml" },
+    Link { command: "help.github", label: "Source code (PDFKraft, upstream)", url: GITHUB, icon: "code-xml" },
     Link { command: "help.issues", label: "Report a problem", url: ISSUES, icon: "circle-help" },
     Link { command: "help.releases", label: "Downloads", url: RELEASES, icon: "globe" },
     Link { command: "help.upstream", label: "Based on PdfCraft", url: UPSTREAM, icon: "external-link" },

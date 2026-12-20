@@ -77,6 +77,7 @@ fn dialogs(app: &mut PDFKraftApp, ctx: &egui::Context) {
     let mut boxes_now = false;
     let mut marks_now = false;
     let mut export_now = false;
+    let mut capture_now = false;
     let mut props_now = false;
     let mut field_props_now = false;
     let mut bulk_field_props_now = false;
@@ -1155,6 +1156,13 @@ fn dialogs(app: &mut PDFKraftApp, ctx: &egui::Context) {
                 close = start || cancel;
                 return;
             }
+            Dialog::Capture => {
+                let (apply, cancel) = crate::capture_ui::body(ui, app, &t);
+                capture_now = apply;
+                // The dialog stays open while it renders, to show progress and offer Cancel.
+                close = cancel;
+                return;
+            }
             Dialog::Export(kind) => {
                 let (apply, cancel) = crate::export_ui::body(ui, app, &t, kind);
                 export_now = apply;
@@ -1241,7 +1249,7 @@ fn dialogs(app: &mut PDFKraftApp, ctx: &egui::Context) {
                     ui.label(egui::RichText::new(tl!("Recover unsaved documents?")).font(theme::semibold(18.0)));
                 });
                 ui.add_space(6.0);
-                ui.label(tl!("PDFKraft didn't shut down normally. These documents had changes that were autosaved:"));
+                ui.label(tl!("Folioscope didn't shut down normally. These documents had changes that were autosaved:"));
                 ui.add_space(8.0);
                 let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
                 egui::Grid::new("recoverable").num_columns(2).spacing([18.0, 6.0]).show(ui, |ui| {
@@ -1332,7 +1340,7 @@ fn dialogs(app: &mut PDFKraftApp, ctx: &egui::Context) {
                         ui.horizontal(|ui| {
                             widgets::app_mark(ui, 40.0);
                             ui.vertical(|ui| {
-                                ui.label(egui::RichText::new("PDFKraft").font(theme::semibold(20.0)));
+                                ui.label(egui::RichText::new("Folioscope").font(theme::semibold(20.0)));
                                 ui.label(crate::i18n::fmt(tl!("Version {v}"), &[("v", &pdfkraft_engine::build_info::version())]));
                             });
                         });
@@ -1547,6 +1555,9 @@ fn dialogs(app: &mut PDFKraftApp, ctx: &egui::Context) {
         if d.make_default && d.edited.restylable {
             app.make_props_default(d.page, d.index, &d.edited);
         }
+    }
+    if capture_now {
+        app.start_capture();
     }
     if export_now && let Dialog::Export(kind) = dialog {
         app.start_export(kind);

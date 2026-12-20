@@ -1,6 +1,86 @@
 <p align="center">
-  <img src="assets/app-icon/pdfkraft-small.svg" width="128" height="128" alt="PDFKraft icon: a white K and a red dot on a deep blue tile">
+  <img src="assets/app-icon/folioscope.svg" width="128" height="128" alt="Folioscope icon: a folded page framed by amber viewfinder brackets on a teal tile">
 </p>
+
+<h1 align="center">Folioscope</h1>
+
+<p align="center">
+  <b>A PDF workbench with Capture and Export.</b><br>
+  Everything PDFKraft does (reading, organizing, forms, comments, Khmer text), plus high-quality
+  capture of the page you are viewing, a region of it, a range of pages, or a live web page.
+</p>
+
+Folioscope is a modified version of [PDFKraft](https://github.com/kompheak7711/PDFKraft) (commit
+`66106b80048e5837304c36ba18550969163c8984`), itself a fork of
+[PdfCraft](https://github.com/storytold/pdfcraft). It is MIT OR Apache-2.0 like them; their
+notices, font licences and asset attribution are kept (`NOTICE`, `ATTRIBUTION.md`,
+`ATTRIBUTION.toml`, `assets/fonts/`). The crate and package names (`pdfkraft-*`) are upstream's
+and are kept so upstream changes still merge; the app, its window, its bundle, its app id
+(`io.folioscope.Folioscope`) and its icon are Folioscope's.
+
+## What Folioscope adds
+
+### Capture and Export (File ▸ Capture and Export…, ⇧⌘E / Ctrl+Shift+E)
+
+- **What:** the current page, a region you drag on the preview, or a page range.
+- **Resolution:** 150, 300 or 600 dpi presets, a custom dpi (18–2400), or custom pixel dimensions
+  (aspect kept). The output size in pixels is shown before anything is rendered.
+- **Drawn from the PDF:** every raster is rendered natively from the PDF at that resolution (never
+  enlarged from the screen). Crops and comments line up on rotated pages (tested at 0, 90, 180, 270).
+- **Comments:** include or leave out comments and markup; the preview shows the choice.
+- **Formats:** PNG (lossless, default), JPEG and WebP with quality, lossless WebP, TIFF (lossless),
+  PDF. A whole page or range as PDF keeps its text and vector content (the pages themselves, with
+  the region applied as the page boxes); an image-based PDF is also available and is marked as such.
+- **Transparency:** an optional transparent background for PNG, WebP and TIFF.
+- **Large outputs:** rendered in 4096 px tiles; anything over 160 megapixels or 32,768 px on a side
+  is refused up front with the size it would have had. Progress and Cancel while it renders.
+- **Headless:** the `page_capture` tool (`pdfkraft-cli run page_capture …`) does the same.
+
+### Pages ▸ Import capture as page…
+
+Inserts captured images (PNG, JPEG, WebP, TIFF) after the current page as image-based pages sized
+from their resolution, pixels embedded losslessly; undoable. It opens in
+`Downloads/Folioscope Captures`, where the browser extension hands captures over. Tool:
+`page_import_capture`. `image_export` converts a capture to any format, labelling enlargements as
+upscaled.
+
+### Folioscope Capture (browser extension)
+
+`extension/folioscope-capture/`: capture the visible area, a region or the full scrollable page of
+the tab you are viewing, preview it with its real pixel dimensions, and save it locally, or send it
+to the workbench. See [extension/README.md](extension/README.md).
+
+## Build
+
+Rust 1.95 or later.
+
+```sh
+cargo build --release -p pdfkraft -p pdfkraft-cli     # the app (binary: pdfkraft) and the CLI
+cargo run --release -p pdfkraft -- some.pdf           # run it
+```
+
+**macOS (Folioscope.app):** with the Xcode Command Line Tools and Rust installed,
+
+```sh
+packaging/macos/build-folioscope-local.sh             # this Mac's architecture → Folioscope.app + .dmg
+packaging/macos/package.sh --arch universal           # both architectures (what the workflow runs)
+```
+
+The upstream build paths are kept: `.github/workflows/build.yml` ("Build apps", run from the
+Actions tab of your own copy) builds the macOS universal `.dmg`, Windows `.msi`/`.zip` and Linux
+AppImage/`.deb`/`.rpm`; `packaging/<os>/package.*` are the scripts it runs; the web build is
+`trunk build --release` in `apps/pdfkraft-web`. Which of these were actually built and tested for
+this release is in `docs/folioscope/TEST_REPORT.md`.
+
+Tests for the additions: `cargo test --release -p pdfkraft-engine capture`,
+`node --test extension/tests/extension.test.mjs`.
+
+---
+
+# Upstream: PDFKraft
+
+The rest of this file is PDFKraft's README, unchanged except for its header image, which showed the
+PDFKraft mark that Folioscope does not ship.
 
 <h1 align="center">PDFKraft</h1>
 

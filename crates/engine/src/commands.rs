@@ -342,6 +342,8 @@ pub const COMMANDS: &[CommandSpec] = &[
     c("sign.fill.initials.remove", "Fill & Sign: remove saved initials", None, None, Nothing, "x"),
     c("sign.fill.initials.change", "Fill & Sign: change initials", None, None, Nothing, "signature"),
     c("export.image", "Export to image…", FILE, None, Copying, "image"),
+    // Folioscope: capture the current page, a region or a range at a chosen resolution.
+    c("export.capture", "Capture and Export…", FILE, Some(Shortcut::cmd_shift("E")), Copying, "camera"),
     c("optimize.reduce", "Reduce file size…", FILE, None, Document, "file-down"),
     c("optimize.advanced", "Optimize PDF…", FILE, None, Document, "settings-2"),
     c("export.text", "Export to text…", FILE, None, Copying, "type"),
@@ -390,17 +392,19 @@ pub const COMMANDS: &[CommandSpec] = &[
     c("page.crop", "Crop pages", PAGES, None, Assembly, "crop"),
     c("page.boxes", "Set page boxes…", PAGES, None, Assembly, "square-dashed-mouse-pointer"),
     c("page.insert", "Insert pages from file…", PAGES, None, Assembly, "file-input"),
+    // Folioscope: a web page capture (or any image) as a new page after the current one.
+    c("page.import_capture", "Import capture as page…", PAGES, None, Assembly, "image"),
     c("page.replace", "Replace pages…", PAGES, None, Assembly, "replace"),
     c("page.extract", "Extract pages…", PAGES, None, Assembly, "file-output"),
     c("page.split", "Split document…", PAGES, None, Assembly, "scissors"),
     c("page.number", "Number pages…", PAGES, None, Assembly, "hash"),
     c("help.shortcuts", "Keyboard shortcuts", HELP, None, Nothing, "circle-help"),
-    c("help.github", "PDFKraft on GitHub", HELP, None, Nothing, "code-xml"),
+    c("help.github", "Source code (PDFKraft, upstream)", HELP, None, Nothing, "code-xml"),
     c("help.issues", "Report a problem", HELP, None, Nothing, "circle-help"),
     c("help.releases", "Downloads", HELP, None, Nothing, "globe"),
     c("help.upstream", "Based on PdfCraft", HELP, None, Nothing, "external-link"),
     c("help.check_updates", "Check for updates…", HELP, None, Nothing, "cloud"),
-    c("help.about", "About PDFKraft", HELP, None, Nothing, "info"),
+    c("help.about", "About Folioscope", HELP, None, Nothing, "info"),
 ];
 
 pub fn command(id: &str) -> Option<&'static CommandSpec> {

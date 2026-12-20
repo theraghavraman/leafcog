@@ -1,0 +1,13 @@
+Folioscope app icon (folioscope.svg and every file derived from it in this directory:
+folioscope-1024.png, folioscope.icns, folioscope.ico, folioscope-document.ico,
+hicolor/*/apps/io.folioscope.Folioscope.*) and the browser extension icons
+(extension/folioscope-capture/icons/).
+
+Original geometric artwork made for Folioscope (a folded page framed by viewfinder brackets on a
+teal tile; no third-party material, nothing from the PDFKraft or PdfCraft marks). Licensed like the
+rest of the source, under either of
+
+  * Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+  * MIT license (https://opensource.org/licenses/MIT)
+
+at your option.

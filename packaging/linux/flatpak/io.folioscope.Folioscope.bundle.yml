@@ -9,9 +9,9 @@
 # at runtime; the freedesktop runtime has all of them, and the GPU driver comes from its
 # org.freedesktop.Platform.GL extension.
 #
-# io.github.kompheak7711.pdfkraft.yml (same directory) is the from-source manifest for Flathub. Keep
+# io.folioscope.Folioscope.yml (same directory) is the from-source manifest for Flathub. Keep
 # runtime-version and finish-args identical in both (packaging-lint checks this).
-id: io.github.kompheak7711.pdfkraft
+id: io.folioscope.Folioscope
 runtime: org.freedesktop.Platform
 runtime-version: '25.08'
 sdk: org.freedesktop.Sdk
@@ -41,10 +41,10 @@ modules:
     build-commands:
       - install -Dm755 bin/pdfkraft /app/bin/pdfkraft
       - install -Dm755 bin/pdfkraft-cli /app/bin/pdfkraft-cli
-      - install -Dm644 share/applications/io.github.kompheak7711.pdfkraft.desktop /app/share/applications/io.github.kompheak7711.pdfkraft.desktop
-      - install -Dm644 share/mime/packages/io.github.kompheak7711.pdfkraft.xml /app/share/mime/packages/io.github.kompheak7711.pdfkraft.xml
+      - install -Dm644 share/applications/io.folioscope.Folioscope.desktop /app/share/applications/io.folioscope.Folioscope.desktop
+      - install -Dm644 share/mime/packages/io.folioscope.Folioscope.xml /app/share/mime/packages/io.folioscope.Folioscope.xml
       # Already has the release's version and date substituted by package.sh.
-      - install -Dm644 share/metainfo/io.github.kompheak7711.pdfkraft.metainfo.xml /app/share/metainfo/io.github.kompheak7711.pdfkraft.metainfo.xml
+      - install -Dm644 share/metainfo/io.folioscope.Folioscope.metainfo.xml /app/share/metainfo/io.folioscope.Folioscope.metainfo.xml
       # OCR models (with their licences), found at /app/bin/../share/pdfkraft/models.
       - mkdir -p /app/share/pdfkraft && cp -R share/pdfkraft/models /app/share/pdfkraft/
       # Licences, including the embedded craft-fonts' OFL texts.

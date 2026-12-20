@@ -1027,6 +1027,52 @@ pub fn tools() -> Vec<ToolDef> {
                 }),
                 &["doc", "folder"],
             )),
+        t("page_capture", "Capture and export pages", "Capture and Export: render the whole page, a region of it (`region` [x, y, width, height] in points from the top-left of the displayed page) or several pages from the PDF at `dpi` (default 300; presets 150, 300, 600) or at custom pixel dimensions (`width` and/or `height`, aspect kept), and save PNG (default, lossless), JPEG or lossy WebP (`quality`), lossless WebP, TIFF (lossless) or PDF. `pdf`: \"vector\" (default; keeps text and vector content, cropped to the region) or \"image\" (image-based, `layout` one_page or paginated, `paper` a4 or letter). `annotations` (default true) draws comments; `transparent` clears to transparent. `plan_only` returns the output dimensions without rendering. Outputs over 160 megapixels or 32768 pixels on a side are refused with a clear error; large outputs are rendered in tiles. One image goes to `out` as a file; several go into `out` as a folder. Includes unsaved edits.")
+            .cmd("export.capture")
+            .with(schema(
+                json!({
+                    "doc": doc(),
+                    "pages": pages("to capture (default: 1)"),
+                    "region": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4, "description": "[x, y, width, height] in points from the top-left of the displayed page." },
+                    "dpi": { "type": "number", "minimum": 18, "maximum": 2400 },
+                    "width": { "type": "integer", "minimum": 1, "description": "Custom output width in pixels (aspect kept)." },
+                    "height": { "type": "integer", "minimum": 1, "description": "Custom output height in pixels (aspect kept)." },
+                    "format": { "type": "string", "enum": ["png", "jpeg", "webp", "tiff", "pdf"] },
+                    "quality": { "type": "integer", "minimum": 1, "maximum": 100, "description": "JPEG quality (default 90), or lossy WebP quality." },
+                    "lossless": { "type": "boolean", "description": "WebP: lossless (default when no quality is given)." },
+                    "pdf": { "type": "string", "enum": ["vector", "image"] },
+                    "layout": { "type": "string", "enum": ["one_page", "paginated"] },
+                    "paper": { "type": "string", "enum": ["a4", "letter"] },
+                    "annotations": { "type": "boolean" },
+                    "transparent": { "type": "boolean" },
+                    "plan_only": { "type": "boolean" },
+                    "out": { "type": "string", "description": "Output file (one image or any PDF), or folder (several images)." },
+                }),
+                &["doc"],
+            )),
+        t("image_export", "Convert a captured image", "Convert a captured image (PNG, JPEG, WebP or TIFF, such as a web page capture from the Folioscope Capture extension) to PNG, JPEG, WebP, TIFF or an image-based PDF. The decoded pixels are the master: by default they are written one for one; `scale`, `width` or `height` resample them, and an output larger than the master is reported as upscaled (`scaling`). `dpi` overrides the file's own resolution. Image-based PDFs are marked as such and can be one long page or paginated (`layout`, `paper`).")
+            .with(schema(
+                json!({
+                    "path": { "type": "string" },
+                    "out": { "type": "string" },
+                    "format": { "type": "string", "enum": ["png", "jpeg", "webp", "tiff", "pdf"] },
+                    "quality": { "type": "integer", "minimum": 1, "maximum": 100 },
+                    "lossless": { "type": "boolean" },
+                    "scale": { "type": "number", "exclusiveMinimum": 0 },
+                    "width": { "type": "integer", "minimum": 1 },
+                    "height": { "type": "integer", "minimum": 1 },
+                    "dpi": { "type": "number", "exclusiveMinimum": 0 },
+                    "layout": { "type": "string", "enum": ["one_page", "paginated"] },
+                    "paper": { "type": "string", "enum": ["a4", "letter"] },
+                }),
+                &["path", "out"],
+            )),
+        t("page_import_capture", "Import a capture as a page", "Insert a captured image (PNG, JPEG, WebP or TIFF, such as a web page capture handed over by the Folioscope Capture extension) as a new image-based page at `at` (1-based position; default after the last page). Its pixels are embedded losslessly and the page is sized from the image's resolution (a PNG's pHYs, or `dpi`, else 96). Undoable.")
+            .cmd("page.import_capture")
+            .with(schema(
+                json!({ "doc": doc(), "path": { "type": "string" }, "at": { "type": "integer", "minimum": 1 }, "dpi": { "type": "number", "exclusiveMinimum": 0 } }),
+                &["doc", "path"],
+            )),
         t("accessibility_autotag_preview", "Preview automatic tags", "Propose paragraph and heading tags for visible text blocks on one page. Returns page bounds, tentative roles and reasons. Does not change the PDF or claim accessibility compliance. Images, tables, lists, annotations and existing structure require separate review.")
             .ro()
             .with(schema(json!({ "doc": doc(), "page": { "type": "integer", "minimum": 1 } }), &["doc", "page"])),

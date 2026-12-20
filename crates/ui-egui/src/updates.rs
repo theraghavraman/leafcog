@@ -15,7 +15,7 @@ pub const RELEASES_PAGE: &str = "https://github.com/kompheak7711/PDFKraft/releas
 /// Crafting Apps, and a fork must not update itself from upstream's releases.
 #[cfg(not(target_arch = "wasm32"))]
 pub const APP: craft_update::App =
-    craft_update::App::new("pdfkraft", "PDFKraft", "Reading, organizing and protecting PDFs, and typing Khmer", "kompheak7711/PDFKraft");
+    craft_update::App::new("folioscope", "Folioscope", "A PDF workbench with Capture and Export", "kompheak7711/PDFKraft");
 
 /// Stands in for the network in tests.
 #[cfg(not(target_arch = "wasm32"))]
@@ -135,7 +135,7 @@ pub(crate) fn dialog(app: &mut PDFKraftApp, ctx: &egui::Context) {
                 });
             }
             Status::UpToDate => {
-                ui.label(crate::i18n::fmt(tl!("PDFKraft {c} is up to date."), &[("c", current)]));
+                ui.label(crate::i18n::fmt(tl!("Folioscope {c} is up to date."), &[("c", current)]));
             }
             Status::Failed(e) => {
                 ui.label(crate::i18n::fmt(tl!("Couldn't check for updates: {e}"), &[("e", e)]));

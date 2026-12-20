@@ -1491,6 +1491,12 @@ impl Host for crate::PDFKraftApp {
             "progress": self.progress_notice.as_ref().map(|p| json!({ "label": p.label, "fraction": p.fraction })),
             "password_prompt": self.password_prompt.is_some(),
             "close_prompt": self.close_request.is_some(),
+            "capture": {
+                "running": self.capture_job.is_some(),
+                "last_message": self.capture_last_message,
+                "scope": format!("{:?}", self.capture_draft.scope),
+                "format": self.capture_draft.format().label(),
+            },
         })
     }
 

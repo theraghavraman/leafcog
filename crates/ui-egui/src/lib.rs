@@ -37,6 +37,7 @@ mod actions_ui;
 mod all_tools_ui;
 mod appearance;
 mod calc_order_ui;
+pub mod capture_ui;
 pub mod canvas;
 mod chrome;
 mod combine_grid;
@@ -306,6 +307,8 @@ pub enum Dialog {
     Marks(pdfkraft_engine::MarkKind),
     /// Export a PDF ▸ Image / Text.
     Export(export_ui::ExportKind),
+    /// File ▸ Capture and Export (Folioscope).
+    Capture,
     /// Fill & Sign ▸ Create signature (the drawing pad).
     Signature,
     /// Comment Properties.
@@ -817,6 +820,11 @@ pub struct PDFKraftApp {
     pub pick_override: Option<Vec<String>>,
     /// Write exported files (split) here instead of asking (tests and automation).
     pub export_dir_override: Option<String>,
+    /// Capture and Export writes here instead of asking (tests and the control channel): a file,
+    /// or a folder when several images go out.
+    pub capture_out_override: Option<String>,
+    /// Capture and Export runs on the GUI thread (tests and the control channel).
+    pub capture_inline: bool,
     /// Split dialog settings.
     pub split_draft: SplitDraft,
     pub extract_draft: ExtractDraft,
@@ -962,6 +970,10 @@ pub struct PDFKraftApp {
     pub export_draft: export_ui::ExportDraft,
     /// A running export's progress.
     export_status: Option<export_ui::ExportStatus>,
+    pub capture_draft: capture_ui::CaptureDraft,
+    pub(crate) capture_job: Option<capture_ui::CaptureJob>,
+    /// The message the last capture finished with (for tests and the control channel).
+    pub capture_last_message: Option<String>,
     /// The saved Fill & Sign signature and initials (drawn or typed).
     pub signature: Option<fill_sign::SavedSig>,
     pub initials: Option<fill_sign::SavedSig>,
@@ -1202,6 +1214,8 @@ impl PDFKraftApp {
             #[cfg(not(target_arch = "wasm32"))]
             pick_override: None,
             export_dir_override: None,
+            capture_out_override: None,
+            capture_inline: false,
             split_draft: SplitDraft::default(),
             extract_draft: ExtractDraft::default(),
             rotate_draft: RotateDraft::default(),
@@ -1285,6 +1299,9 @@ impl PDFKraftApp {
             marks_draft: Default::default(),
             export_draft: Default::default(),
             export_status: None,
+            capture_draft: Default::default(),
+            capture_job: None,
+            capture_last_message: None,
             signature: None,
             initials: None,
             signature_draft: Default::default(),
@@ -2320,9 +2337,9 @@ impl PDFKraftApp {
             Err(e) => {
                 use pdfkraft_engine::links::BlockedLink;
                 let template = if matches!(e, BlockedLink::MailFile | BlockedLink::MailEncodedWord) {
-                    "{who} in this document tried to open an address PDFKraft won't open: {e}."
+                    "{who} in this document tried to open an address Folioscope won't open: {e}."
                 } else {
-                    "{who} in this document tried to open an address PDFKraft won't open: {e}. Only web (http, https) and email (mailto) links open from documents."
+                    "{who} in this document tried to open an address Folioscope won't open: {e}. Only web (http, https) and email (mailto) links open from documents."
                 };
                 self.notify_fmt(template, &[("who", tl!(origin.noun())), ("e", &e.to_string())]);
             }
@@ -2955,6 +2972,10 @@ impl PDFKraftApp {
                 // other tab comes forward to put it away.
                 self.all_tools_full = false;
             }
+            // Folioscope Capture and Export, for the control channel and tests.
+            (k, _) if k.starts_with("capture_") || k == "import_capture" => {
+                self.set_capture_option(k, value)?;
+            }
             ("dialog", _) => {
                 self.dialog = match value {
                     "properties" => Some(Dialog::Properties(PropsTab::Description)),
@@ -2971,6 +2992,7 @@ impl PDFKraftApp {
                     "watermark" => Some(Dialog::Marks(pdfkraft_engine::MarkKind::Watermark)),
                     "background" => Some(Dialog::Marks(pdfkraft_engine::MarkKind::Background)),
                     "export-image" => Some(Dialog::Export(export_ui::ExportKind::Image)),
+                    "capture" => Some(Dialog::Capture),
                     "word-count" => Some(Dialog::WordCount),
                     "export-text" => Some(Dialog::Export(export_ui::ExportKind::Text)),
                     "export-all-images" => Some(Dialog::Export(export_ui::ExportKind::AllImages)),
@@ -3695,6 +3717,7 @@ impl eframe::App for PDFKraftApp {
             }
         }
         self.poll_export();
+        self.poll_capture();
         self.auto_ocr_scanned_page();
         self.poll_ocr();
         self.poll_optimize();
@@ -3730,7 +3753,7 @@ impl eframe::App for PDFKraftApp {
             .active
             .and_then(|i| crate::canvas::tab_label(self, i))
             .or_else(|| self.combine_showing().then(|| tl!("Combine files").to_owned()))
-            .map_or_else(|| "PDFKraft".to_owned(), |name| format!("{name} — PDFKraft"));
+            .map_or_else(|| "Folioscope".to_owned(), |name| format!("{name} — Folioscope"));
         if title != self.window_title {
             ctx.send_viewport_cmd(egui::ViewportCommand::Title(title.clone()));
             self.window_title = title;
