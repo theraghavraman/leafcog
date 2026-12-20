@@ -6,7 +6,7 @@ use std::sync::atomic::AtomicBool;
 use pdfkraft_engine::capture::{self, CaptureFormat, CaptureSpec, ImagePdfLayout, Paper, PdfOutput, Region, Resolution};
 use serde_json::{Value, json};
 
-use crate::{Args, Automation, Result, ToolError, child, failed, read_input, write_atomic};
+use crate::{Args, Automation, Result, ToolError, child, failed, write_atomic};
 
 fn fail(e: capture::CaptureError) -> ToolError {
     failed(e)
@@ -129,7 +129,7 @@ impl Automation {
 
     pub(crate) fn image_export(&mut self, a: &Args) -> Result<Value> {
         let path = self.resolve(a.str("path")?, false)?;
-        let bytes = read_input(&path)?;
+        let bytes = crate::read_input(&path)?;
         let master = capture::decode_master(&bytes, a.opt_num("dpi")?).map_err(fail)?;
         let src = &master.raster;
         let size = match (a.opt_num("scale")?, a.opt_int("width")?, a.opt_int("height")?) {
@@ -169,7 +169,7 @@ impl Automation {
 
     pub(crate) fn page_import_capture(&mut self, a: &Args) -> Result<Value> {
         let path = self.resolve(a.str("path")?, false)?;
-        let bytes = read_input(&path)?;
+        let bytes = crate::read_input(&path)?;
         let n = self.doc(a)?.info.pages.len();
         let at = self.opt_position(a, "at")?.unwrap_or(n);
         let master = capture::decode_master(&bytes, a.opt_num("dpi")?).map_err(fail)?;

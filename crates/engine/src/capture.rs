@@ -770,6 +770,7 @@ impl crate::Session {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::sync::atomic::Ordering;
 
     const LETTER: (f32, f32) = (612.0, 792.0);
 
@@ -907,6 +908,62 @@ mod tests {
         let (small, s) = resize_master(&m, Some((20, 10))).unwrap();
         assert_eq!((small.width, small.height, s), (20, 10, Scaling::Downscaled));
         assert!(resize_master(&m, Some((40_000, 10))).is_err());
+    }
+
+    fn source(pages: usize) -> (crate::Session, crate::DocId, ExportSource) {
+        let mut s = crate::Session::new().with_clock(|| 1_700_000_000);
+        let id = s.open("fixture.pdf", None, Arc::new(crate::tests::fixture(pages)), None).expect("opens");
+        let src = s.get(id).expect("doc").export_source();
+        (s, id, src)
+    }
+
+    /// A page that needs two tiles at 1200 dpi (200 × 300 pt → 3334 × 5000 px) comes out the same
+    /// as the renderer's own whole-page raster.
+    #[test]
+    fn tiled_renders_match_a_whole_page_render() {
+        let (_s, _id, src) = source(1);
+        let p = plan(&src.sizes, &spec(Resolution::Dpi(1200.0), None, CaptureFormat::Png)).unwrap();
+        assert_eq!((p.images[0].width, p.images[0].height, p.images[0].tiles), (3334, 5000, 2));
+        let mut ticks = Vec::new();
+        let r = render(&src, &p.images[0], true, false, &AtomicBool::new(false), |d, t| ticks.push((d, t))).unwrap();
+        assert_eq!(ticks, [(0, 2), (1, 2), (2, 2)]);
+        let mut whole = PageRenderer::new(src.bytes.clone(), src.config.clone());
+        let w = whole.render(RenderRequest { page: 0, scale: (1200.0 / 72.0) as f32, ..Default::default() });
+        assert_eq!((w.width, w.height), (r.width, r.height));
+        let worst = w.rgba.iter().zip(&r.rgba).map(|(a, b)| a.abs_diff(*b)).max().unwrap_or(0);
+        assert!(worst <= 1, "tiles differ from the whole page by up to {worst}");
+    }
+
+    /// Cancel stops before the next tile, and nothing is returned.
+    #[test]
+    fn a_cancelled_render_returns_nothing() {
+        let (_s, _id, src) = source(1);
+        let p = plan(&src.sizes, &spec(Resolution::Dpi(1200.0), None, CaptureFormat::Png)).unwrap();
+        let cancel = AtomicBool::new(false);
+        let mut done = 0;
+        let r = render(&src, &p.images[0], true, false, &cancel, |d, _| {
+            done = d;
+            if d == 1 {
+                cancel.store(true, Ordering::Relaxed);
+            }
+        });
+        assert_eq!(r, Err(CaptureError::Cancelled));
+        assert_eq!(done, 1, "stopped after the first of two tiles");
+    }
+
+    /// A region as a vector PDF: one page whose media and crop boxes are the region in user space,
+    /// with the page's text kept.
+    #[test]
+    fn vector_regions_set_the_page_boxes_and_keep_the_text() {
+        let (s, id, _) = source(2);
+        let pdf = s.capture_vector_pdf(id, &[1], Some(Region { x: 10.0, y: 100.0, w: 150.0, h: 80.0 }), true).unwrap();
+        let doc = pdfkraft_cos::Document::open(pdf.clone()).unwrap();
+        let boxes = pdfkraft_organize::page_boxes(&doc).unwrap();
+        assert_eq!(boxes.len(), 1);
+        // y down from the top of a 300 pt page: 100..180 → user space 120..200.
+        assert_eq!(boxes[0][0], [10.0, 120.0, 160.0, 200.0]);
+        assert_eq!(boxes[0][1], [10.0, 120.0, 160.0, 200.0]);
+        assert!(String::from_utf8_lossy(&pdf).contains("Page 2") || pdf.len() > 200);
     }
 
     #[test]

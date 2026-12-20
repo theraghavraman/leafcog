@@ -199,7 +199,6 @@ export async function encodeTiff({ width, height, rows, opaque, dpi = 96, band =
     if (signal?.aborted) throw new DOMException('cancelled', 'AbortError');
     const y1 = Math.min(height, y + band);
     const rgba = await rows(y, y1);
-    const raw = new Uint8Array((y1 - y) * width * spp);
     // PackBits works row by row in TIFF (a run must not cross a row).
     const packed = [];
     for (let r = 0; r < y1 - y; r++) {
@@ -211,14 +210,13 @@ export async function encodeTiff({ width, height, rows, opaque, dpi = 96, band =
         row[x * spp + 2] = rgba[s + 2];
         if (spp === 4) row[x * spp + 3] = rgba[s + 3];
       }
-      raw.set(row, r * width * spp);
       packed.push(packBits(row));
     }
     strips.push(concat(packed));
   }
   const rowsPerStrip = band;
   const entries = [];
-  // tag, type (3 SHORT, 4 LONG, 5 RATIONAL), count, value (number or {offset placeholder})
+  // [tag, type (2 ASCII, 3 SHORT, 4 LONG, 5 RATIONAL), count, value or offset]
   const ifdCount = 14 + (spp === 4 ? 1 : 0);
   const headerLen = 8;
   const ifdLen = 2 + ifdCount * 12 + 4;
@@ -239,7 +237,6 @@ export async function encodeTiff({ width, height, rows, opaque, dpi = 96, band =
   const yresOff = block(concat([le32(res), le32(100)]));
   const stripOffsetsPos = block(new Uint8Array(strips.length * 4));
   const stripCounts = block(concat(strips.map((s) => le32(s.length))));
-  const stripData = [];
   const offsets = [];
   for (const s of strips) {
     offsets.push(block(s));
@@ -281,7 +278,6 @@ export async function encodeTiff({ width, height, rows, opaque, dpi = 96, band =
     const view = new DataView(all.buffer);
     offsets.forEach((o, k) => view.setUint32(stripOffsetsPos + k * 4, o, true));
   }
-  void stripData;
   return all;
 }
 

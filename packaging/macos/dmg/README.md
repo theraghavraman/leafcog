@@ -1,5 +1,13 @@
 # macOS DMG window
 
+> **Folioscope:** `background.svg` and `background.tiff` now show the Folioscope mark; the TIFF is
+> drawn by `folioscope_background.py` (Pillow only). `generate.py` names the volume `Folioscope` and
+> `Folioscope.app`, but `dmg-layout.DS_Store` is still upstream's file (made for a `PDFKraft`
+> volume). Until it is regenerated with `pip install ds_store==1.3.3 mac_alias==2.2.3` and
+> `python3 packaging/macos/dmg/generate.py` (needs resvg too), the Folioscope DMG opens with
+> Finder's default window: no background picture, icons where Finder puts them. Installing by drag
+> still works.
+
 What Finder shows when the DMG opens: a 660 × 400 pt background with the app icon and the
 `Applications` link side by side. `package.sh` copies these files into the image; nothing here is
 generated at build time, so the DMG builds with a plain `hdiutil create -srcfolder` (no Finder

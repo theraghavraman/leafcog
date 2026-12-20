@@ -29,9 +29,9 @@ fn github_button_in_the_top_bar_opens_the_repository() {
 #[test]
 fn home_screen_links() {
     for (label, url) in [
-        ("Folioscope on GitHub", links::GITHUB),
-        ("Report a problem", "https://github.com/kompheak7711/PDFKraft/issues"),
-        ("Downloads", "https://github.com/kompheak7711/PDFKraft/releases"),
+        ("Source code (PDFKraft, upstream)", links::GITHUB),
+        ("PDFKraft issues (upstream)", "https://github.com/kompheak7711/PDFKraft/issues"),
+        ("PDFKraft releases (upstream)", "https://github.com/kompheak7711/PDFKraft/releases"),
         ("Based on PdfCraft", "https://github.com/storytold/pdfcraft"),
     ] {
         let mut h = harness(|_| {});
@@ -50,7 +50,7 @@ fn home_community_card_closes_for_this_run() {
     h.run_steps(2);
     assert!(h.state().community_card_closed);
     assert!(h.query_by_label("Help and updates").is_none());
-    assert!(h.query_by_label("Report a problem").is_none());
+    assert!(h.query_by_label("PDFKraft issues (upstream)").is_none());
     // Not remembered: a fresh app shows the card again.
     assert!(!PDFKraftApp::new().community_card_closed);
 }

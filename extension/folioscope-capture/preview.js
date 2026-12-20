@@ -1,7 +1,7 @@
 // Folioscope Capture preview: shows the capture, its real pixel dimensions, and saves it locally
 // in the chosen format. The captured pixels are the master for every conversion.
 import { encodeImagePdf, encodePngStreaming, encodeTiff, withPhys, IMAGE_BASED_MARK } from './lib/encoders.js';
-import { LIMITS, PAPER_RATIO, SCALING_LABEL, fileStem, fitsCanvas, formatProblem, outputSize, paginate, scalingOf, tiles } from './lib/layout.js';
+import { PAPER_RATIO, SCALING_LABEL, fileStem, fitsCanvas, formatProblem, outputSize, paginate, scalingOf, tiles } from './lib/layout.js';
 import { deleteCapture, getBlob, getCapture } from './lib/store.js';
 
 const $ = (id) => document.getElementById(id);
@@ -219,5 +219,4 @@ $('discard').addEventListener('click', async () => {
   if (record) await deleteCapture(record);
   window.close();
 });
-void LIMITS;
 init().catch((e) => status(`Couldn't open the capture: ${e.message}`, true));
