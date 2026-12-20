@@ -270,8 +270,8 @@ jobs:
 
           - **macOS** (Apple silicon + Intel): open the .dmg, drag Folioscope to Applications. Ad-hoc signed, not notarized: on first launch click Done on the Gatekeeper message, then System Settings ▸ Privacy & Security ▸ Open Anyway (or run \`xattr -dr com.apple.quarantine /Applications/Folioscope.app\`).
           - **Windows** (x64 and arm64): the .msi installs Folioscope; the portable .zip runs without installing. SmartScreen: More info ▸ Run anyway.
-          - **Linux** (x86_64 and aarch64): AppImage (chmod +x, then run), .deb, .rpm or the tarball; pdfkraft-cli is in its own archive.
-          - **Web**: pdfkraft-web-*.zip is a static site; see HOSTING.md inside.
+          - **Linux** (x86_64 and aarch64): AppImage (chmod +x, then run), .deb, .rpm or the tarball; the command-line tool is in folioscope-cli-*.
+          - **Web**: folioscope-web-*.zip is a static site; see HOSTING.md inside.
           - **Browser extension**: unzip folioscope-capture-extension-*.zip, open chrome://extensions, turn on Developer mode, Load unpacked, choose the folioscope-capture folder."
           if [ "$IS_TAG" = "true" ]; then
             gh release create "$REF_NAME" --verify-tag --title "Folioscope ${REF_NAME#v}" --notes "$notes" files/*/*

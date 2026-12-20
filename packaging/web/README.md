@@ -1,7 +1,7 @@
 # Hosting PDFKraft for the web
 
-`pdfkraft-web-<version>.zip` (from the GitHub release, or `packaging/web/package.sh`) holds a
-static site in `pdfkraft-web-<version>/`:
+`folioscope-web-<version>.zip` (from the GitHub release, or `packaging/web/package.sh`) holds a
+static site in `folioscope-web-<version>/`:
 
 | File | What it is |
 |---|---|
