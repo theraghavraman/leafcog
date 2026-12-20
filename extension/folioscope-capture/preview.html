@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Folioscope Capture</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="preview">
+  <main>
+    <section id="view"><div id="canvas-host"></div></section>
+    <aside>
+      <header><img src="icons/icon32.png" alt="" width="20" height="20"><h1>Folioscope Capture</h1></header>
+      <h2 id="page-title"></h2>
+      <p class="faint" id="source"></p>
+      <p id="capture-kind"></p>
+      <div id="partial" class="banner" hidden>
+        <p id="partial-text"></p>
+        <button id="use-visible">Save the visible area instead</button>
+      </div>
+      <dl>
+        <dt>Captured pixels</dt><dd id="src-dims"></dd>
+        <dt>Output</dt><dd id="out-dims"></dd>
+        <dd id="scaling"></dd>
+      </dl>
+      <label>Format
+        <select id="format">
+          <option value="png" selected>PNG (lossless)</option>
+          <option value="jpeg">JPEG</option>
+          <option value="webp">WebP</option>
+          <option value="tiff">TIFF (lossless)</option>
+          <option value="pdf">PDF (image-based)</option>
+        </select>
+      </label>
+      <label id="quality-row" hidden>Quality <input id="quality" type="range" min="10" max="100" value="92"> <span id="quality-value">92</span></label>
+      <label id="layout-row" hidden>PDF pages
+        <select id="layout">
+          <option value="long">One long page</option>
+          <option value="a4">Paginated, A4</option>
+          <option value="letter">Paginated, Letter</option>
+        </select>
+      </label>
+      <label>Size
+        <select id="size">
+          <option value="1" selected>Captured pixels (native)</option>
+          <option value="0.5">50% (downscaled)</option>
+          <option value="2">200% (upscaled)</option>
+          <option value="custom">Custom width…</option>
+        </select>
+      </label>
+      <label id="width-row" hidden>Width (px) <input id="width" type="number" min="1" max="32767"></label>
+      <p id="kind" class="faint"></p>
+      <div class="actions">
+        <button id="save" class="primary">Save…</button>
+        <button id="handoff" title="Save a lossless PNG to Downloads/Folioscope Captures for Pages ▸ Import capture as page">Send to Folioscope</button>
+        <button id="cancel-encode" hidden>Cancel</button>
+        <button id="discard">Discard</button>
+      </div>
+      <p id="status" role="status"></p>
+      <p class="faint small">Nothing leaves this computer. Capture-based PDFs are image-based (no selectable text); for selectable text, use Print to PDF from the toolbar button.</p>
+    </aside>
+  </main>
+  <script type="module" src="preview.js"></script>
+</body>
+</html>

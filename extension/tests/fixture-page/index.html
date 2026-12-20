@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folioscope tall test page</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; }
+  header { position: fixed; top: 0; left: 0; right: 0; height: 64px; background: #0F5E6E; color: #fff; display: flex; align-items: center; padding: 0 24px; z-index: 10; }
+  nav { position: sticky; top: 64px; background: #F2A93B; padding: 8px 24px; z-index: 5; }
+  .chat { position: fixed; right: 16px; bottom: 16px; width: 56px; height: 56px; border-radius: 50%; background: #C82A2A; }
+  main { padding: 96px 24px 24px; }
+  section { height: 1400px; border-top: 4px solid #222; position: relative; }
+  section h2 { margin: 8px 0; }
+  .ruler { position: absolute; left: 0; width: 100%; border-top: 1px solid #999; font-size: 11px; color: #555; }
+  .fine { height: 40px; background: repeating-linear-gradient(90deg, #000 0 1px, #fff 1px 3px); }
+  img { display: block; width: 600px; height: 300px; margin: 24px 0; }
+</style>
+</head>
+<body>
+<header>Fixed header · Folioscope tall test page</header>
+<main>
+  <nav>Sticky navigation bar</nav>
+  <p>ខ្មែរ Khmer text and Latin text in a live page · fine lines below</p>
+  <div class="fine"></div>
+</main>
+<div class="chat" title="fixed chat button"></div>
+<script>
+  // Twelve 1400 px sections (about 17,000 px tall), each with a 100 px ruler and a lazy image.
+  const main = document.querySelector('main');
+  for (let i = 1; i <= 12; i++) {
+    const s = document.createElement('section');
+    s.innerHTML = `<h2>Section ${i}</h2>` + Array.from({ length: 14 }, (_, k) => `<div class="ruler" style="top:${k * 100}px">${(i - 1) * 1400 + k * 100}</div>`).join('');
+    const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.alt = `lazy ${i}`;
+    img.src = `img/lazy-${((i - 1) % 8) + 1}.png`;
+    s.appendChild(img);
+    // A JS lazy loader too: this image only gets a src when it nears the viewport.
+    const js = document.createElement('img');
+    js.dataset.src = `img/lazy-${(i % 8) + 1}.png`;
+    js.alt = `js-lazy ${i}`;
+    s.appendChild(js);
+    main.appendChild(s);
+  }
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting && e.target.dataset.src) { e.target.src = e.target.dataset.src; delete e.target.dataset.src; io.unobserve(e.target); }
+  }, { rootMargin: '200px' });
+  document.querySelectorAll('img[data-src]').forEach((i) => io.observe(i));
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+:root { --teal: #0F5E6E; --amber: #F2A93B; --ink: #222226; --faint: #6B6B73; --line: #DADADE; font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+body { margin: 0; }
+header { display: flex; gap: 8px; align-items: center; }
+h1 { font-size: 14px; margin: 0; }
+h2 { font-size: 14px; margin: 12px 0 2px; word-break: break-word; }
+button { font: inherit; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+button.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+button:disabled { opacity: .45; cursor: default; }
+.faint { color: var(--faint); } .small { font-size: 11px; }
+.error { color: #C82A2A; } .warn { color: #9A5B00; font-weight: 600; }
+.popup { width: 300px; padding: 12px; }
+.popup .choice { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 8px 10px; }
+.popup .choice span { display: block; color: var(--faint); font-size: 12px; }
+.popup .choice.secondary { background: #F7F5EF; }
+.popup progress { width: 100%; }
+.popup footer { color: var(--faint); font-size: 11px; margin-top: 8px; }
+.hint { color: var(--faint); font-size: 11px; }
+.preview main { display: grid; grid-template-columns: 1fr 340px; height: 100vh; }
+#view { overflow: auto; background: #F1F1F3; padding: 16px; }
+#canvas-host { max-width: 1100px; margin: 0 auto; box-shadow: 0 1px 6px rgba(0,0,0,.18); background: repeating-conic-gradient(#e6e6e6 0 25%, #fff 0 50%) 0 0/16px 16px; line-height: 0; }
+#canvas-host canvas { display: block; }
+aside { padding: 16px; border-left: 1px solid var(--line); overflow: auto; }
+aside label { display: block; margin: 10px 0; }
+aside select, aside input[type=number] { display: block; margin-top: 4px; width: 100%; font: inherit; }
+dl { margin: 12px 0; } dt { color: var(--faint); font-size: 11px; margin-top: 6px; } dd { margin: 0; font-weight: 600; }
+.banner { background: #FFF4E0; border: 1px solid var(--amber); border-radius: 8px; padding: 8px 10px; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
