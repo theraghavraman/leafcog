@@ -53,7 +53,9 @@ pub enum CaptureError {
         "the export would be {width} × {height} pixels ({megapixels} megapixels), over the safe limit of {limit}; choose a lower resolution or a smaller region"
     )]
     TooLarge { width: u64, height: u64, megapixels: u64, limit: String },
-    #[error("{format} cannot store an image {width} × {height} pixels (at most {max} pixels on a side); choose PNG, TIFF or PDF, or a lower resolution")]
+    #[error(
+        "{format} cannot store an image {width} × {height} pixels (at most {max} pixels on a side); choose PNG, TIFF or PDF, or a lower resolution"
+    )]
     FormatLimit { format: &'static str, width: u32, height: u32, max: u32 },
     #[error("the capture was cancelled")]
     Cancelled,
@@ -144,9 +146,13 @@ pub enum CaptureFormat {
     /// Lossless; keeps transparency.
     Png,
     /// Lossy, quality 1–100; flattened onto white.
-    Jpeg { quality: u8 },
+    Jpeg {
+        quality: u8,
+    },
     /// `None` = lossless (keeps every pixel and transparency); `Some(q)` = lossy at quality q.
-    WebP { quality: Option<u8> },
+    WebP {
+        quality: Option<u8>,
+    },
     /// Lossless (LZW); keeps transparency.
     Tiff,
     Pdf(PdfOutput),
@@ -366,7 +372,12 @@ impl Raster {
     fn rows(&self, y0: u32, y1: u32) -> Raster {
         let stride = self.width as usize * 4;
         let (a, b) = (y0 as usize * stride, (y1.min(self.height)) as usize * stride);
-        Raster { width: self.width, height: y1.min(self.height).saturating_sub(y0), rgba: self.rgba.get(a..b).unwrap_or_default().to_vec(), dpi: self.dpi }
+        Raster {
+            width: self.width,
+            height: y1.min(self.height).saturating_sub(y0),
+            rgba: self.rgba.get(a..b).unwrap_or_default().to_vec(),
+            dpi: self.dpi,
+        }
     }
 }
 
@@ -394,7 +405,8 @@ pub fn render(
         limit: "the memory this computer can address".into(),
     })?;
     let mut out = Vec::new();
-    out.try_reserve_exact(len).map_err(|_| CaptureError::Render { page: planned.page + 1, message: format!("not enough memory for {w} × {h} pixels") })?;
+    out.try_reserve_exact(len)
+        .map_err(|_| CaptureError::Render { page: planned.page + 1, message: format!("not enough memory for {w} × {h} pixels") })?;
     out.resize(len, 0);
     let stride = w as usize * 4;
     let mut done = 0;
@@ -404,7 +416,12 @@ pub fn render(
             if cancel.load(Ordering::Relaxed) {
                 return Err(CaptureError::Cancelled);
             }
-            let tile = Tile { x: planned.origin.0.saturating_add(tx), y: planned.origin.1.saturating_add(ty), w: (w - tx).min(TILE_SIDE), h: (h - ty).min(TILE_SIDE) };
+            let tile = Tile {
+                x: planned.origin.0.saturating_add(tx),
+                y: planned.origin.1.saturating_add(ty),
+                w: (w - tx).min(TILE_SIDE),
+                h: (h - ty).min(TILE_SIDE),
+            };
             let r = renderer.render(RenderRequest { page: planned.page, scale: planned.scale as f32, tile: Some(tile), ..Default::default() });
             if let Some(e) = r.error {
                 return Err(CaptureError::Render { page: planned.page + 1, message: e });
@@ -514,7 +531,8 @@ fn encode_webp_lossless(raster: &Raster) -> Result<Vec<u8>, CaptureError> {
         let rgb: Vec<u8> = raster.rgba.as_chunks::<4>().0.iter().flat_map(|p| [p[0], p[1], p[2]]).collect();
         enc.encode(&rgb, raster.width, raster.height, image_webp::ColorType::Rgb8).map_err(|e| CaptureError::Encode(e.to_string()))?;
     } else {
-        enc.encode(&straight(&raster.rgba), raster.width, raster.height, image_webp::ColorType::Rgba8).map_err(|e| CaptureError::Encode(e.to_string()))?;
+        enc.encode(&straight(&raster.rgba), raster.width, raster.height, image_webp::ColorType::Rgba8)
+            .map_err(|e| CaptureError::Encode(e.to_string()))?;
     }
     Ok(out)
 }
@@ -558,12 +576,14 @@ pub fn image_pdf(rasters: &[Raster], layout: ImagePdfLayout, title: &str) -> Res
             }
         };
         for part in &parts {
-            images.push((format!("{title} {}.png", images.len() + 1), encode_png(part.width, part.height, &part.rgba).map_err(CaptureError::Encode)?));
+            images
+                .push((format!("{title} {}.png", images.len() + 1), encode_png(part.width, part.height, &part.rgba).map_err(CaptureError::Encode)?));
         }
     }
     // One resolution for the document: the first raster's (captures in one export share it).
     let dpi = first.dpi.clamp(1.0, 1200.0);
-    let mut doc = pdfkraft_create::from_images_with_resolution(&images, pdfkraft_create::ImageResolution::Dpi(dpi)).map_err(|e| CaptureError::Pdf(e.to_string()))?;
+    let mut doc = pdfkraft_create::from_images_with_resolution(&images, pdfkraft_create::ImageResolution::Dpi(dpi))
+        .map_err(|e| CaptureError::Pdf(e.to_string()))?;
     for (key, value) in [("Title", title), ("Subject", IMAGE_BASED_MARK), ("Keywords", "image-based; capture; Folioscope")] {
         pdfkraft_organize::set_info(&mut doc, key, value).map_err(|e| CaptureError::Pdf(e.to_string()))?;
     }
@@ -682,7 +702,8 @@ pub fn resize_master(master: &ImageMaster, size: Option<(u32, u32)>) -> Result<(
         });
     }
     // Resample in straight alpha would bleed colour from transparent pixels; premultiplied is right.
-    let buf = image::RgbaImage::from_raw(src.width, src.height, src.rgba.clone()).ok_or_else(|| CaptureError::Encode("raster size mismatch".into()))?;
+    let buf =
+        image::RgbaImage::from_raw(src.width, src.height, src.rgba.clone()).ok_or_else(|| CaptureError::Encode("raster size mismatch".into()))?;
     let out = image::imageops::resize(&buf, w, h, image::imageops::FilterType::Lanczos3);
     let scaling = if u64::from(w) * u64::from(h) > u64::from(src.width) * u64::from(src.height) { Scaling::Upscaled } else { Scaling::Downscaled };
     // The physical size stays the same, so the resolution follows the pixel count.
@@ -708,16 +729,20 @@ impl crate::Session {
     /// The pages `pages` (0-based) of document `id` as a new PDF that keeps their text, vector art
     /// and images: cropped (media and crop box set to it, so nothing outside is drawn) to `region` when given,
     /// and without comments and other markup annotations when `annotations` is off.
-    pub fn capture_vector_pdf(&self, id: crate::DocId, pages: &[usize], region: Option<Region>, annotations: bool) -> Result<Arc<Vec<u8>>, CaptureError> {
+    pub fn capture_vector_pdf(
+        &self,
+        id: crate::DocId,
+        pages: &[usize],
+        region: Option<Region>,
+        annotations: bool,
+    ) -> Result<Arc<Vec<u8>>, CaptureError> {
         use pdfkraft_cos::Object;
         let doc = self.get(id).ok_or_else(|| CaptureError::Pdf("the document is not open".into()))?;
         if pages.is_empty() {
             return Err(CaptureError::NoPages);
         }
-        let infos: Vec<pdfkraft_render::PageInfo> = pages
-            .iter()
-            .map(|&p| doc.info.pages.get(p).cloned().ok_or(CaptureError::NoSuchPage(p + 1)))
-            .collect::<Result<_, _>>()?;
+        let infos: Vec<pdfkraft_render::PageInfo> =
+            pages.iter().map(|&p| doc.info.pages.get(p).cloned().ok_or(CaptureError::NoSuchPage(p + 1))).collect::<Result<_, _>>()?;
         let src = self.cos(id).map_err(|e| CaptureError::Pdf(e.to_string()))?;
         if src.permissions().is_some_and(|p| !p.assemble() && !p.copy()) {
             return Err(CaptureError::NotSupported("the document's security settings don't allow copying its pages".into()));
@@ -733,7 +758,8 @@ impl crate::Session {
                 // The media box too, so readers and printers that go by it (poppler's pdftoppm by
                 // default, many print paths) show the region; the content outside is clipped, not removed.
                 for which in [pdfkraft_organize::PageBox::Media, pdfkraft_organize::PageBox::Crop] {
-                    pdfkraft_organize::set_page_box(&mut out, &[k], which, pdfkraft_organize::BoxSpec::Rect(rect)).map_err(|e| CaptureError::Pdf(e.to_string()))?;
+                    pdfkraft_organize::set_page_box(&mut out, &[k], which, pdfkraft_organize::BoxSpec::Rect(rect))
+                        .map_err(|e| CaptureError::Pdf(e.to_string()))?;
                 }
             }
             if !annotations && let Some(page) = refs.get(k) {

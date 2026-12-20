@@ -41,8 +41,15 @@ pub enum FormatChoice {
 }
 
 impl FormatChoice {
-    const ALL: [FormatChoice; 7] =
-        [FormatChoice::Png, FormatChoice::Jpeg, FormatChoice::WebpLossless, FormatChoice::WebpLossy, FormatChoice::Tiff, FormatChoice::PdfVector, FormatChoice::PdfImage];
+    const ALL: [FormatChoice; 7] = [
+        FormatChoice::Png,
+        FormatChoice::Jpeg,
+        FormatChoice::WebpLossless,
+        FormatChoice::WebpLossy,
+        FormatChoice::Tiff,
+        FormatChoice::PdfVector,
+        FormatChoice::PdfImage,
+    ];
 
     fn label(self) -> &'static str {
         match self {
@@ -189,7 +196,8 @@ pub(crate) fn body(ui: &mut egui::Ui, app: &mut PDFKraftApp, t: &Tokens) -> (boo
     let Some(doc) = app.session.get(id) else { return (false, true) };
     let count = doc.info.pages.len();
     let sizes: Vec<(f32, f32)> = doc.info.pages.iter().map(|p| (p.width, p.height)).collect();
-    let preview_page = if app.capture_draft.scope == Scope::Range { app.capture_draft.range.pages(count).first().copied().unwrap_or(current) } else { current };
+    let preview_page =
+        if app.capture_draft.scope == Scope::Range { app.capture_draft.range.pages(count).first().copied().unwrap_or(current) } else { current };
     let src = doc.export_source();
     let running = app.capture_job.is_some();
 
@@ -210,7 +218,12 @@ pub(crate) fn body(ui: &mut egui::Ui, app: &mut PDFKraftApp, t: &Tokens) -> (boo
             let d = &mut app.capture_draft;
             ui.add_enabled_ui(!running, |ui| {
                 ui.label(egui::RichText::new(tl!("Capture")).font(theme::semibold(12.5)));
-                widgets::radio_value(ui, &mut d.scope, Scope::Page, crate::i18n::fmt(tl!("Current page ({n})"), &[("n", &(current + 1).to_string())]).as_str());
+                widgets::radio_value(
+                    ui,
+                    &mut d.scope,
+                    Scope::Page,
+                    crate::i18n::fmt(tl!("Current page ({n})"), &[("n", &(current + 1).to_string())]).as_str(),
+                );
                 ui.horizontal(|ui| {
                     widgets::radio_value(ui, &mut d.scope, Scope::Region, tl!("Selected region"));
                     if d.scope == Scope::Region {
@@ -281,10 +294,13 @@ pub(crate) fn body(ui: &mut egui::Ui, app: &mut PDFKraftApp, t: &Tokens) -> (boo
                         widgets::radio_value(ui, &mut d.paginate, false, tl!("One page per capture"));
                         widgets::radio_value(ui, &mut d.paginate, true, tl!("Paginated"));
                         if d.paginate {
-                            egui::ComboBox::from_id_salt("capture-paper").selected_text(if d.paper == Paper::A4 { "A4" } else { "Letter" }).show_ui(ui, |ui| {
-                                ui.selectable_value(&mut d.paper, Paper::A4, "A4");
-                                ui.selectable_value(&mut d.paper, Paper::Letter, "Letter");
-                            });
+                            egui::ComboBox::from_id_salt("capture-paper").selected_text(if d.paper == Paper::A4 { "A4" } else { "Letter" }).show_ui(
+                                ui,
+                                |ui| {
+                                    ui.selectable_value(&mut d.paper, Paper::A4, "A4");
+                                    ui.selectable_value(&mut d.paper, Paper::Letter, "Letter");
+                                },
+                            );
                         }
                     });
                 }
@@ -300,9 +316,16 @@ pub(crate) fn body(ui: &mut egui::Ui, app: &mut PDFKraftApp, t: &Tokens) -> (boo
             let planned = capture::plan(&sizes, &spec);
             let ok = match &planned {
                 Ok(p) if format == CaptureFormat::Pdf(PdfOutput::Vector) => {
-                    ui.label(crate::i18n::fmt(tl!("Vector PDF, {n} page(s): text, vector art and images kept"), &[("n", &p.images.len().to_string())]));
+                    ui.label(crate::i18n::fmt(
+                        tl!("Vector PDF, {n} page(s): text, vector art and images kept"),
+                        &[("n", &p.images.len().to_string())],
+                    ));
                     if spec.region.is_some() {
-                        ui.label(egui::RichText::new(tl!("Cropped to the region (page boxes set to it); content outside it is hidden, not removed.")).small().color(t.text_faint));
+                        ui.label(
+                            egui::RichText::new(tl!("Cropped to the region (page boxes set to it); content outside it is hidden, not removed."))
+                                .small()
+                                .color(t.text_faint),
+                        );
                     }
                     true
                 }
@@ -311,7 +334,9 @@ pub(crate) fn body(ui: &mut egui::Ui, app: &mut PDFKraftApp, t: &Tokens) -> (boo
                     ui.label(egui::RichText::new(format!("{} · {:.1} MP", p.summary(), mp)).font(theme::semibold(13.0)));
                     ui.label(
                         egui::RichText::new(match format {
-                            CaptureFormat::Pdf(PdfOutput::Image(_)) => tl!("Rendered natively from the PDF at this resolution; image-based PDF (no selectable text)."),
+                            CaptureFormat::Pdf(PdfOutput::Image(_)) => {
+                                tl!("Rendered natively from the PDF at this resolution; image-based PDF (no selectable text).")
+                            }
                             f if f.lossless() => tl!("Rendered natively from the PDF at this resolution; saved without loss."),
                             _ => tl!("Rendered natively from the PDF at this resolution; lossy compression."),
                         })
@@ -428,7 +453,14 @@ fn preview(ui: &mut egui::Ui, app: &mut PDFKraftApp, t: &Tokens, doc: u64, page:
             painter.rect_stroke(sel, 0.0, Stroke::new(1.5, t.accent), egui::StrokeKind::Middle);
         }
     }
-    ui.label(egui::RichText::new(crate::i18n::fmt(tl!("Page {n} · {w} × {h} pt"), &[("n", &(page + 1).to_string()), ("w", &format!("{pw:.0}")), ("h", &format!("{ph:.0}"))])).small().color(t.text_faint));
+    ui.label(
+        egui::RichText::new(crate::i18n::fmt(
+            tl!("Page {n} · {w} × {h} pt"),
+            &[("n", &(page + 1).to_string()), ("w", &format!("{pw:.0}")), ("h", &format!("{ph:.0}"))],
+        ))
+        .small()
+        .color(t.text_faint),
+    );
 }
 
 /// Render, encode and write a capture: one file, or one per page into `folder` when several
@@ -564,15 +596,32 @@ impl PDFKraftApp {
                 }
                 None => {
                     let ext = spec_extension(&self.capture_draft);
-                    let name = format!("{}_page_{}_capture.{ext}", self.session.get(id).map(|d| d.name.trim_end_matches(".pdf").to_string()).unwrap_or_default(), current + 1);
-                    let dialog = rfd::AsyncFileDialog::new().set_title(tl!("Save the capture").to_string()).set_file_name(name).add_filter(ext.to_uppercase(), &[ext]);
+                    let name = format!(
+                        "{}_page_{}_capture.{ext}",
+                        self.session.get(id).map(|d| d.name.trim_end_matches(".pdf").to_string()).unwrap_or_default(),
+                        current + 1
+                    );
+                    let dialog = rfd::AsyncFileDialog::new()
+                        .set_title(tl!("Save the capture").to_string())
+                        .set_file_name(name)
+                        .add_filter(ext.to_uppercase(), &[ext]);
                     self.ask_one(crate::pickers::Ask::Save(dialog), None, move |app, path| start(app, path, false, false));
                 }
             }
         }
         #[cfg(target_arch = "wasm32")]
         {
-            let msg = run(src, spec, plan, vector, stem, |name, bytes| crate::editing::download(name, &bytes).map(|()| name.to_string()), &cancel, &progress, crate::i18n::current());
+            let msg = run(
+                src,
+                spec,
+                plan,
+                vector,
+                stem,
+                |name, bytes| crate::editing::download(name, &bytes).map(|()| name.to_string()),
+                &cancel,
+                &progress,
+                crate::i18n::current(),
+            );
             if let Ok(mut s) = progress.lock() {
                 s.done = Some(msg);
             }
@@ -602,13 +651,17 @@ impl PDFKraftApp {
         }
         #[cfg(not(target_arch = "wasm32"))]
         {
-            let mut dialog = rfd::AsyncFileDialog::new().set_title(tl!("Import capture as page").to_string()).add_filter(tl!("Captured images"), &["png", "jpg", "jpeg", "webp", "tif", "tiff"]);
+            let mut dialog = rfd::AsyncFileDialog::new()
+                .set_title(tl!("Import capture as page").to_string())
+                .add_filter(tl!("Captured images"), &["png", "jpg", "jpeg", "webp", "tif", "tiff"]);
             if let Some(dir) = capture_handoff_dir() {
                 dialog = dialog.set_directory(dir);
             }
             self.ask(crate::pickers::Ask::Files(dialog), None, move |app, paths| {
-                let files: Vec<(String, Vec<u8>)> =
-                    paths.iter().filter_map(|p| std::fs::read(p).ok().map(|b| (p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default(), b))).collect();
+                let files: Vec<(String, Vec<u8>)> = paths
+                    .iter()
+                    .filter_map(|p| std::fs::read(p).ok().map(|b| (p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default(), b)))
+                    .collect();
                 app.import_captures(files);
             });
         }
@@ -631,7 +684,10 @@ impl PDFKraftApp {
                         at: at.min(count),
                         field_conflicts: pdfkraft_engine::FieldConflicts::Rename,
                     }) {
-                        self.notify(crate::i18n::fmt(tl!("Imported {name} as image-based page {n}"), &[("name", &name), ("n", &(at.min(count) + 1).to_string())]));
+                        self.notify(crate::i18n::fmt(
+                            tl!("Imported {name} as image-based page {n}"),
+                            &[("name", &name), ("n", &(at.min(count) + 1).to_string())],
+                        ));
                         at += 1;
                     }
                 }

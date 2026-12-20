@@ -2469,7 +2469,10 @@ impl Args<'_> {
     fn opt_nums(&self, key: &str) -> Result<Option<Vec<f64>>> {
         let Some(v) = self.get(key) else { return Ok(None) };
         let arr = v.as_array().ok_or_else(|| Self::wrong(key, "an array of numbers"))?;
-        arr.iter().map(|x| x.as_f64().filter(|f| f.is_finite()).ok_or_else(|| Self::wrong(key, "an array of numbers"))).collect::<Result<Vec<_>>>().map(Some)
+        arr.iter()
+            .map(|x| x.as_f64().filter(|f| f.is_finite()).ok_or_else(|| Self::wrong(key, "an array of numbers")))
+            .collect::<Result<Vec<_>>>()
+            .map(Some)
     }
     fn opt_ints(&self, key: &str) -> Result<Option<Vec<i64>>> {
         let Some(v) = self.get(key) else { return Ok(None) };

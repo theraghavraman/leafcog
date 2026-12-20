@@ -133,7 +133,9 @@ impl Automation {
         let master = capture::decode_master(&bytes, a.opt_num("dpi")?).map_err(fail)?;
         let src = &master.raster;
         let size = match (a.opt_num("scale")?, a.opt_int("width")?, a.opt_int("height")?) {
-            (Some(k), _, _) if k > 0.0 => Some(((f64::from(src.width) * k).round().max(1.0) as u32, (f64::from(src.height) * k).round().max(1.0) as u32)),
+            (Some(k), _, _) if k > 0.0 => {
+                Some(((f64::from(src.width) * k).round().max(1.0) as u32, (f64::from(src.height) * k).round().max(1.0) as u32))
+            }
             (_, Some(w), _) if w > 0 => {
                 let w = u32::try_from(w).unwrap_or(u32::MAX);
                 Some((w, (f64::from(src.height) * f64::from(w) / f64::from(src.width.max(1))).round().max(1.0) as u32))
@@ -178,7 +180,13 @@ impl Automation {
         let pdf = capture::capture_page_pdf(&master, &stem).map_err(fail)?;
         let mut out = self.apply(
             a,
-            pdfkraft_engine::Edit::InsertPagesFrom { name, bytes: Arc::new(pdf), pages: None, at, field_conflicts: pdfkraft_organize::FieldConflicts::Rename },
+            pdfkraft_engine::Edit::InsertPagesFrom {
+                name,
+                bytes: Arc::new(pdf),
+                pages: None,
+                at,
+                field_conflicts: pdfkraft_organize::FieldConflicts::Rename,
+            },
         )?;
         let r = &master.raster;
         out["inserted"] = json!({ "page": at + 1, "width_px": r.width, "height_px": r.height, "dpi": r.dpi, "width_pt": f64::from(r.width) * 72.0 / r.dpi, "height_pt": f64::from(r.height) * 72.0 / r.dpi, "image_based": true });
