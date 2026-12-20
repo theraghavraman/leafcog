@@ -817,10 +817,10 @@ pub struct PDFKraftApp {
     pub pick_override: Option<Vec<String>>,
     /// Write exported files (split) here instead of asking (tests and automation).
     pub export_dir_override: Option<String>,
-    /// Capture and Export writes here instead of asking (tests and the control channel): a file,
-    /// or a folder when several images go out.
+    /// Capture and Export writes here instead of asking (tests only; the control channel can't set
+    /// it): a file, or a folder when several images go out.
     pub capture_out_override: Option<String>,
-    /// Capture and Export runs on the GUI thread (tests and the control channel).
+    /// Capture and Export runs on the GUI thread (tests only).
     pub capture_inline: bool,
     /// Split dialog settings.
     pub split_draft: SplitDraft,
@@ -2967,8 +2967,10 @@ impl PDFKraftApp {
                 // other tab comes forward to put it away.
                 self.all_tools_full = false;
             }
-            // Folioscope Capture and Export, for the control channel and tests.
-            (k, _) if k.starts_with("capture_") || k == "import_capture" => {
+            // Folioscope Capture and Export settings. No key takes a file path: where a capture is
+            // written and what is imported are chosen in a file dialog, or by a test through
+            // `capture_out_override`, so a control-channel client can't write or read any file.
+            (k, _) if k.starts_with("capture_") => {
                 self.set_capture_option(k, value)?;
             }
             ("dialog", _) => {

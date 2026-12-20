@@ -487,7 +487,14 @@ fn run(
         };
     }
     let n = plan.images.len();
-    let mut rasters = Vec::new();
+    let summary = plan.summary();
+    // One page's pixels at a time: each raster is written (or added to the image PDF, PNG-encoded)
+    // as soon as it is drawn, then dropped.
+    let mut pdf = match spec.format {
+        CaptureFormat::Pdf(PdfOutput::Image(layout)) => Some(capture::ImagePdfBuilder::new(layout, &stem)),
+        _ => None,
+    };
+    let mut last = String::new();
     for (k, p) in plan.images.iter().enumerate() {
         let report = |done: u32, total: u32| {
             if let Ok(mut s) = progress.lock() {
@@ -495,26 +502,34 @@ fn run(
                 s.page = (k + 1, n);
             }
         };
-        match capture::render(&src, p, spec.annotations, spec.transparent, cancel, report) {
-            Ok(r) => rasters.push(r),
-            Err(CaptureError::Cancelled) => return tl!("Capture cancelled; nothing was saved.").to_string(),
+        let r = match capture::render(&src, p, spec.annotations, spec.transparent, cancel, report) {
+            Ok(r) => r,
+            Err(CaptureError::Cancelled) if pdf.is_some() || k == 0 => return tl!("Capture cancelled; nothing was saved.").to_string(),
+            Err(CaptureError::Cancelled) => {
+                return crate::i18n::fmt(
+                    tl!("Capture cancelled after {k} of {n} pages; the pages before it were saved."),
+                    &[("k", &k.to_string()), ("n", &n.to_string())],
+                );
+            }
             Err(e) => return stopped(e.to_string()),
-        }
-    }
-    let summary = plan.summary();
-    if let CaptureFormat::Pdf(PdfOutput::Image(layout)) = spec.format {
-        return match capture::image_pdf(&rasters, layout, &stem).map_err(|e| e.to_string()).and_then(|b| sink(&format!("{stem}_capture.pdf"), b)) {
-            Ok(shown) => crate::i18n::fmt(tl!("Saved {f} (image-based PDF, {s})"), &[("f", &shown), ("s", &summary)]),
-            Err(e) => stopped(e),
         };
-    }
-    let mut last = String::new();
-    for (p, r) in plan.images.iter().zip(&rasters) {
+        if let Some(pdf) = pdf.as_mut() {
+            if let Err(e) = pdf.add(&r) {
+                return stopped(e.to_string());
+            }
+            continue;
+        }
         let name = if n == 1 { format!("{stem}_page_{}_capture.{ext}", p.page + 1) } else { format!("{stem}_page_{}.{ext}", p.page + 1) };
-        match capture::encode(r, spec.format).map_err(|e| e.to_string()).and_then(|b| sink(&name, b)) {
+        match capture::encode(&r, spec.format).map_err(|e| e.to_string()).and_then(|b| sink(&name, b)) {
             Ok(shown) => last = shown,
             Err(e) => return stopped(e),
         }
+    }
+    if let Some(pdf) = pdf {
+        return match pdf.finish().map_err(|e| e.to_string()).and_then(|b| sink(&format!("{stem}_capture.pdf"), b)) {
+            Ok(shown) => crate::i18n::fmt(tl!("Saved {f} (image-based PDF, {s})"), &[("f", &shown), ("s", &summary)]),
+            Err(e) => stopped(e),
+        };
     }
     crate::i18n::fmt(tl!("Saved {f} ({s}, {fmt})"), &[("f", &last), ("s", &summary), ("fmt", spec.format.label())])
 }
@@ -704,8 +719,6 @@ impl PDFKraftApp {
         let nums = |v: &str| v.split(',').map(num).collect::<Result<Vec<f64>, String>>();
         let d = &mut self.capture_draft;
         match key {
-            "capture_out" => self.capture_out_override = (!value.is_empty()).then(|| value.to_string()),
-            "capture_inline" => self.capture_inline = value == "true",
             "capture_scope" => {
                 d.scope = match value {
                     "page" => Scope::Page,
@@ -763,11 +776,6 @@ impl PDFKraftApp {
                 _ => return Err("capture_paginate: off, a4, letter".into()),
             },
             "capture_run" => self.start_capture(),
-            "import_capture" => {
-                let bytes = std::fs::read(value).map_err(|e| format!("{value}: {e}"))?;
-                let name = std::path::Path::new(value).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-                self.import_captures(vec![(name, bytes)]);
-            }
             _ => return Err(format!("unknown capture option {key:?}")),
         }
         Ok(())

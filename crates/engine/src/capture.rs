@@ -24,6 +24,9 @@ use crate::export::{ExportSource, encode_jpeg, encode_png};
 pub const MAX_OUTPUT_PIXELS: u64 = 160_000_000;
 /// The longest side a capture produces, in pixels.
 pub const MAX_OUTPUT_SIDE: u32 = 32_768;
+/// The most pixels one image-based PDF may hold in all, over every page (about 236 Letter pages
+/// at 300 dpi). Its pages are kept PNG-encoded until the PDF is written, so this bounds memory.
+pub const MAX_IMAGE_PDF_PIXELS: u64 = 2_000_000_000;
 /// WebP cannot store a side longer than this (the format's 14-bit size fields).
 pub const WEBP_MAX_SIDE: u32 = 16_383;
 /// JPEG cannot store a side longer than this.
@@ -53,6 +56,10 @@ pub enum CaptureError {
         "the export would be {width} × {height} pixels ({megapixels} megapixels), over the safe limit of {limit}; choose a lower resolution or a smaller region"
     )]
     TooLarge { width: u64, height: u64, megapixels: u64, limit: String },
+    #[error(
+        "the image-based PDF would hold {megapixels} megapixels in all, over the safe limit of {limit} megapixels; choose fewer pages, a lower resolution, or image files or a vector PDF"
+    )]
+    TooManyPixels { megapixels: u64, limit: u64 },
     #[error(
         "{format} cannot store an image {width} × {height} pixels (at most {max} pixels on a side); choose PNG, TIFF or PDF, or a lower resolution"
     )]
@@ -336,6 +343,11 @@ pub fn plan(sizes: &[(f32, f32)], spec: &CaptureSpec) -> Result<CapturePlan, Cap
         let tiles = width.div_ceil(TILE_SIDE) * height.div_ceil(TILE_SIDE);
         images.push(PlannedImage { page, area, width, height, dpi, scale, origin, tiles });
     }
+    // Image files are written one page at a time; an image-based PDF keeps every page (encoded)
+    // until it is written, so its total is capped.
+    if matches!(spec.format, CaptureFormat::Pdf(PdfOutput::Image(_))) && total > MAX_IMAGE_PDF_PIXELS {
+        return Err(CaptureError::TooManyPixels { megapixels: total / 1_000_000, limit: MAX_IMAGE_PDF_PIXELS / 1_000_000 });
+    }
     Ok(CapturePlan { images, total_pixels: total })
 }
 
@@ -564,30 +576,61 @@ pub const IMAGE_BASED_MARK: &str = "Image-based PDF: captured pixels, no selecta
 /// bottom). The pixels go in losslessly (as PNG data) and are never resampled; each page is sized
 /// from its raster's resolution.
 pub fn image_pdf(rasters: &[Raster], layout: ImagePdfLayout, title: &str) -> Result<Vec<u8>, CaptureError> {
-    let first = rasters.first().ok_or(CaptureError::NoPages)?;
-    let mut images = Vec::new();
+    let mut pdf = ImagePdfBuilder::new(layout, title);
     for raster in rasters {
+        pdf.add(raster)?;
+    }
+    pdf.finish()
+}
+
+/// Builds an image-based PDF one raster at a time: each raster is PNG-encoded as it is added and
+/// can be dropped straight after, so a long capture never holds every page's pixels at once.
+pub struct ImagePdfBuilder {
+    layout: ImagePdfLayout,
+    title: String,
+    images: Vec<(String, Vec<u8>)>,
+    /// The first raster's resolution (captures in one export share it).
+    dpi: Option<f64>,
+}
+
+impl ImagePdfBuilder {
+    pub fn new(layout: ImagePdfLayout, title: &str) -> Self {
+        Self { layout, title: title.to_string(), images: Vec::new(), dpi: None }
+    }
+
+    /// Encode `raster` as the next page (or pages, when paginated).
+    pub fn add(&mut self, raster: &Raster) -> Result<(), CaptureError> {
         raster.check()?;
-        let parts: Vec<Raster> = match layout {
-            ImagePdfLayout::OnePage => vec![raster.clone()],
+        self.dpi.get_or_insert(raster.dpi);
+        match self.layout {
+            ImagePdfLayout::OnePage => self.push_png(raster.width, raster.height, &raster.rgba),
             ImagePdfLayout::Paginated(paper) => {
                 let page_h = ((f64::from(raster.width) * paper.ratio()).round() as u32).max(1);
-                (0..raster.height).step_by(page_h as usize).map(|y| raster.rows(y, y.saturating_add(page_h))).collect()
+                for y in (0..raster.height).step_by(page_h as usize) {
+                    let part = raster.rows(y, y.saturating_add(page_h));
+                    self.push_png(part.width, part.height, &part.rgba)?;
+                }
+                Ok(())
             }
-        };
-        for part in &parts {
-            images
-                .push((format!("{title} {}.png", images.len() + 1), encode_png(part.width, part.height, &part.rgba).map_err(CaptureError::Encode)?));
         }
     }
-    // One resolution for the document: the first raster's (captures in one export share it).
-    let dpi = first.dpi.clamp(1.0, 1200.0);
-    let mut doc = pdfkraft_create::from_images_with_resolution(&images, pdfkraft_create::ImageResolution::Dpi(dpi))
-        .map_err(|e| CaptureError::Pdf(e.to_string()))?;
-    for (key, value) in [("Title", title), ("Subject", IMAGE_BASED_MARK), ("Keywords", "image-based; capture; Folioscope")] {
-        pdfkraft_organize::set_info(&mut doc, key, value).map_err(|e| CaptureError::Pdf(e.to_string()))?;
+
+    fn push_png(&mut self, width: u32, height: u32, rgba: &[u8]) -> Result<(), CaptureError> {
+        let png = encode_png(width, height, rgba).map_err(CaptureError::Encode)?;
+        self.images.push((format!("{} {}.png", self.title, self.images.len() + 1), png));
+        Ok(())
     }
-    pdfkraft_cos::write_full(&doc, &pdfkraft_cos::SaveOptions::default()).map_err(|e| CaptureError::Pdf(e.to_string()))
+
+    /// Write the PDF of every page added.
+    pub fn finish(self) -> Result<Vec<u8>, CaptureError> {
+        let dpi = self.dpi.ok_or(CaptureError::NoPages)?.clamp(1.0, 1200.0);
+        let mut doc = pdfkraft_create::from_images_with_resolution(&self.images, pdfkraft_create::ImageResolution::Dpi(dpi))
+            .map_err(|e| CaptureError::Pdf(e.to_string()))?;
+        for (key, value) in [("Title", self.title.as_str()), ("Subject", IMAGE_BASED_MARK), ("Keywords", "image-based; capture; Folioscope")] {
+            pdfkraft_organize::set_info(&mut doc, key, value).map_err(|e| CaptureError::Pdf(e.to_string()))?;
+        }
+        pdfkraft_cos::write_full(&doc, &pdfkraft_cos::SaveOptions::default()).map_err(|e| CaptureError::Pdf(e.to_string()))
+    }
 }
 
 /// Whether one page of `raster` at its resolution would be longer than a PDF page can be, so a
@@ -920,6 +963,35 @@ mod tests {
         assert_eq!(count(&paged), Some(8));
         let d = pdfkraft_cos::Document::open(Arc::new(one)).unwrap();
         assert_eq!(pdfkraft_organize::info(&d, "Subject").as_deref(), Some(IMAGE_BASED_MARK));
+    }
+
+    #[test]
+    fn image_pdfs_are_built_a_page_at_a_time() {
+        let pages: Vec<Raster> =
+            (0..3).map(|k| Raster { width: 40, height: 60 + k, rgba: vec![255; 40 * (60 + k as usize) * 4], dpi: 150.0 }).collect();
+        let mut pdf = ImagePdfBuilder::new(ImagePdfLayout::OnePage, "t");
+        for r in &pages {
+            pdf.add(r).unwrap();
+        }
+        let built = pdf.finish().unwrap();
+        let d = pdfkraft_cos::Document::open(Arc::new(built)).unwrap();
+        assert_eq!(pdfkraft_organize::page_count(&d).ok(), Some(3));
+        assert_eq!(ImagePdfBuilder::new(ImagePdfLayout::OnePage, "t").finish(), Err(CaptureError::NoPages));
+    }
+
+    #[test]
+    fn image_pdfs_over_the_total_limit_are_refused_before_drawing() {
+        // 600 dpi Letter is 5100 × 6600 = 33.66 megapixels a page: 59 pages fit, 60 do not.
+        let sizes = vec![LETTER; 60];
+        let image_pdf = CaptureFormat::Pdf(PdfOutput::Image(ImagePdfLayout::OnePage));
+        let mut s = spec(Resolution::Dpi(600.0), None, image_pdf);
+        s.pages = (0..59).collect();
+        assert!(plan(&sizes, &s).is_ok());
+        s.pages = (0..60).collect();
+        assert_eq!(plan(&sizes, &s), Err(CaptureError::TooManyPixels { megapixels: 2019, limit: 2000 }));
+        // Image files are written one at a time, so they have no total limit.
+        s.format = CaptureFormat::Png;
+        assert!(plan(&sizes, &s).is_ok());
     }
 
     #[test]
