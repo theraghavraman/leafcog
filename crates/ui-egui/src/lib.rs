@@ -306,7 +306,7 @@ pub enum Dialog {
     Marks(pdfkraft_engine::MarkKind),
     /// Export a PDF ▸ Image / Text.
     Export(export_ui::ExportKind),
-    /// File ▸ Capture and Export (Folioscope).
+    /// File ▸ Capture and Export (Leafcog).
     Capture,
     /// Fill & Sign ▸ Create signature (the drawing pad).
     Signature,
@@ -2332,9 +2332,9 @@ impl PDFKraftApp {
             Err(e) => {
                 use pdfkraft_engine::links::BlockedLink;
                 let template = if matches!(e, BlockedLink::MailFile | BlockedLink::MailEncodedWord) {
-                    "{who} in this document tried to open an address Folioscope won't open: {e}."
+                    "{who} in this document tried to open an address Leafcog won't open: {e}."
                 } else {
-                    "{who} in this document tried to open an address Folioscope won't open: {e}. Only web (http, https) and email (mailto) links open from documents."
+                    "{who} in this document tried to open an address Leafcog won't open: {e}. Only web (http, https) and email (mailto) links open from documents."
                 };
                 self.notify_fmt(template, &[("who", tl!(origin.noun())), ("e", &e.to_string())]);
             }
@@ -2967,7 +2967,7 @@ impl PDFKraftApp {
                 // other tab comes forward to put it away.
                 self.all_tools_full = false;
             }
-            // Folioscope Capture and Export settings. No key takes a file path: where a capture is
+            // Leafcog Capture and Export settings. No key takes a file path: where a capture is
             // written and what is imported are chosen in a file dialog, or by a test through
             // `capture_out_override`, so a control-channel client can't write or read any file.
             (k, _) if k.starts_with("capture_") => {
@@ -3748,7 +3748,7 @@ impl eframe::App for PDFKraftApp {
             .active
             .and_then(|i| crate::canvas::tab_label(self, i))
             .or_else(|| self.combine_showing().then(|| tl!("Combine files").to_owned()))
-            .map_or_else(|| "Folioscope".to_owned(), |name| format!("{name} — Folioscope"));
+            .map_or_else(|| "Leafcog".to_owned(), |name| format!("{name} — Leafcog"));
         if title != self.window_title {
             ctx.send_viewport_cmd(egui::ViewportCommand::Title(title.clone()));
             self.window_title = title;

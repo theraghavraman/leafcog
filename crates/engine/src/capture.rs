@@ -1,4 +1,4 @@
-//! Capture and Export (Folioscope): capture the page being viewed, a region of it or a range of
+//! Capture and Export (Leafcog): capture the page being viewed, a region of it or a range of
 //! pages, at a resolution the user picks, and save it as PNG, JPEG, WebP, TIFF or PDF.
 //!
 //! Every raster is drawn from the PDF itself at the requested resolution, so its pixels are native
@@ -626,7 +626,7 @@ impl ImagePdfBuilder {
         let dpi = self.dpi.ok_or(CaptureError::NoPages)?.clamp(1.0, 1200.0);
         let mut doc = pdfkraft_create::from_images_with_resolution(&self.images, pdfkraft_create::ImageResolution::Dpi(dpi))
             .map_err(|e| CaptureError::Pdf(e.to_string()))?;
-        for (key, value) in [("Title", self.title.as_str()), ("Subject", IMAGE_BASED_MARK), ("Keywords", "image-based; capture; Folioscope")] {
+        for (key, value) in [("Title", self.title.as_str()), ("Subject", IMAGE_BASED_MARK), ("Keywords", "image-based; capture; Leafcog")] {
             pdfkraft_organize::set_info(&mut doc, key, value).map_err(|e| CaptureError::Pdf(e.to_string()))?;
         }
         pdfkraft_cos::write_full(&doc, &pdfkraft_cos::SaveOptions::default()).map_err(|e| CaptureError::Pdf(e.to_string()))

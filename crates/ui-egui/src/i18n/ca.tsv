@@ -6,7 +6,7 @@
 # Catalan computing vocabulary (standard Catalan, commands in the second-person imperative, informal
 # "tu" or impersonal wording in notices). No proprietary localisation resource, string table or
 # product UI (Acrobat's included) was consulted or copied; add entries the same way.
-# Product and technology names (Folioscope, PDF, Acrobat JavaScript ...) are not translated;
+# Product and technology names (Leafcog, PDF, Acrobat JavaScript ...) are not translated;
 # the trailing "…" of dialog commands is kept.
 
 	Menu	Menú
@@ -158,14 +158,14 @@
 	Next page	Pàgina següent
 	Previous page	Pàgina anterior
 	Current page — type a page number or label (such as iv) and press Enter	Pàgina actual — escriu un número o una etiqueta de pàgina (com ara iv) i prem Retorn
-	Welcome to Folioscope	Et donem la benvinguda a Folioscope
+	Welcome to Leafcog	Et donem la benvinguda a Leafcog
 	Recommended tools	Eines recomanades
 	Use now	Utilitza-ho ara
 	Open file	Obre el fitxer
 	Recent	Recents
-	Files you open in Folioscope appear here. Drop a PDF anywhere to open it.	Els fitxers que obris a Folioscope apareixen aquí. Deixa anar un PDF en qualsevol lloc per obrir-lo.
+	Files you open in Leafcog appear here. Drop a PDF anywhere to open it.	Els fitxers que obris a Leafcog apareixen aquí. Deixa anar un PDF en qualsevol lloc per obrir-lo.
 	Privacy	Privadesa
-	Folioscope works offline. No telemetry, no account, and no cloud processing unless you add a provider.	Folioscope funciona sense connexió. Sense telemetria, sense compte i sense processament al núvol tret que afegeixis un proveïdor.
+	Leafcog works offline. No telemetry, no account, and no cloud processing unless you add a provider.	Leafcog funciona sense connexió. Sense telemetria, sense compte i sense processament al núvol tret que afegeixis un proveïdor.
 	Scripts run in a sandbox without file or network access. With JavaScript off, Acrobat's standard format, validate and calculate functions still work.	Els scripts s'executen en un entorn aïllat sense accés a fitxers ni a la xarxa. Amb JavaScript desactivat, les funcions estàndard de format, validació i càlcul d'Acrobat continuen funcionant.
 	Back to all tools	Torna a totes les eines
 	Close panel	Tanca el tauler
@@ -312,9 +312,9 @@
 	Split document…	Divideix el document…
 	Number pages…	Numera les pàgines…
 	Keyboard shortcuts	Dreceres de teclat
-	Folioscope on GitHub	Folioscope a GitHub
+	Leafcog on GitHub	Leafcog a GitHub
 	Check for updates…	Cerca actualitzacions…
-	About Folioscope	Quant a Folioscope
+	About Leafcog	Quant a Leafcog
 	Export a PDF	Exporta un PDF
 	Export to	Exporta a
 	Microsoft Word (.docx)	Microsoft Word (.docx)
@@ -770,9 +770,9 @@
 	Check for updates	Cerca actualitzacions
 	No check has run yet.	Encara no s'ha fet cap comprovació.
 	Checking for a newer version…	S'està cercant una versió més recent…
-	Folioscope {v} is available.	Folioscope {v} està disponible.
+	Leafcog {v} is available.	Leafcog {v} està disponible.
 	You have version {c}. Download the new version from its release page.	Tens la versió {c}. Baixa la versió nova des de la seva pàgina de publicació.
-	Folioscope {c} is up to date.	Folioscope {c} està actualitzat.
+	Leafcog {c} is up to date.	Leafcog {c} està actualitzat.
 	Couldn't check for updates: {e}	No s'han pogut cercar actualitzacions: {e}
 	You have version {c}. All releases are listed at {page}.	Tens la versió {c}. Totes les versions es llisten a {page}.
 	Asks GitHub for the latest release. Nothing is downloaded or installed automatically.	Consulta a GitHub la darrera versió. No es baixa ni s'instal·la res automàticament.
@@ -885,8 +885,8 @@
 	No changes allowed	No es permet cap canvi
 	Annotations, form fill-in, and digital signatures	Anotacions, emplenament de formularis i signatures digitals
 	Form fill-in and digital signatures	Emplenament de formularis i signatures digitals
-	The key is in the macOS Keychain, which may ask to allow Folioscope to use it.	La clau és al clauer de macOS, que pot demanar permís perquè Folioscope la utilitzi.
-	The key is in the Windows certificate store, which may ask to allow Folioscope to use it.	La clau és al magatzem de certificats de Windows, que pot demanar permís perquè Folioscope la utilitzi.
+	The key is in the macOS Keychain, which may ask to allow Leafcog to use it.	La clau és al clauer de macOS, que pot demanar permís perquè Leafcog la utilitzi.
+	The key is in the Windows certificate store, which may ask to allow Leafcog to use it.	La clau és al magatzem de certificats de Windows, que pot demanar permís perquè Leafcog la utilitzi.
 	Digital ID password	Contrasenya de l'identificador digital
 	Back	Enrere
 	Validate all	Valida-ho tot
@@ -1247,7 +1247,7 @@
 	Downsample to	Redueix la resolució a
 	Also recognize pages that already have text	Reconeix també les pàgines que ja tenen text
 	Pictures on those pages are recognized too; words already in the page's text are not added again	També es reconeixen les imatges d'aquestes pàgines; les paraules que ja són al text de la pàgina no es tornen a afegir
-	Text recognition isn't installed: its model files are missing. Reinstall Folioscope, or set PDFKRAFT_MODELS to the folder that holds them.	El reconeixement de text no està instal·lat: falten els seus fitxers de model. Reinstal·la Folioscope o defineix PDFKRAFT_MODELS amb la carpeta que els conté.
+	Text recognition isn't installed: its model files are missing. Reinstall Leafcog, or set PDFKRAFT_MODELS to the folder that holds them.	El reconeixement de text no està instal·lat: falten els seus fitxers de model. Reinstal·la Leafcog o defineix PDFKRAFT_MODELS amb la carpeta que els conté.
 	Settings	Configuració
 	Optional	Opcional
 	Planned · {m}	Previst · {m}
@@ -1391,7 +1391,7 @@
 	Anyone opening the document will need this password. It's applied when you save.	Qualsevol persona que obri el document necessitarà aquesta contrasenya. S'aplica en desar.
 	The document opens without a password; this password is needed to change the restrictions. It's applied when you save.	El document s'obre sense contrasenya; aquesta contrasenya cal per canviar les restriccions. S'aplica en desar.
 	Recover unsaved documents?	Vols recuperar els documents no desats?
-	Folioscope didn't shut down normally. These documents had changes that were autosaved:	Folioscope no s'ha tancat amb normalitat. Aquests documents tenien canvis desats automàticament:
+	Leafcog didn't shut down normally. These documents had changes that were autosaved:	Leafcog no s'ha tancat amb normalitat. Aquests documents tenien canvis desats automàticament:
 	just now	ara mateix
 	{n} min ago	fa {n} min
 	{n} h ago	fa {n} h
@@ -1547,10 +1547,10 @@
 	On the web, open or drop an image to convert it	Al web, obre o deixa anar una imatge per convertir-la
 	Couldn't optimize the file: {e}	No s'ha pogut optimitzar el fitxer: {e}
 	Couldn't write {path}: {e}	No s'ha pogut escriure {path}: {e}
-	The form asks to be submitted to {u}; Folioscope doesn't send form data. Save the document to keep your entries.	El formulari demana que s'enviï a {u}; Folioscope no envia dades de formularis. Desa el document per conservar les dades introduïdes.
+	The form asks to be submitted to {u}; Leafcog doesn't send form data. Save the document to keep your entries.	El formulari demana que s'enviï a {u}; Leafcog no envia dades de formularis. Desa el document per conservar les dades introduïdes.
 	This PDF uses the unsupported {s} action.	Aquest PDF utilitza l'acció {s}, que no és compatible.
 	{name}: the {other} action isn't supported yet	{name}: l'acció {other} encara no és compatible
-	{name} submits the form to {url}; Folioscope doesn't send form data. Save the document to keep your entries.	{name} envia el formulari a {url}; Folioscope no envia dades de formularis. Desa el document per conservar les dades introduïdes.
+	{name} submits the form to {url}; Leafcog doesn't send form data. Save the document to keep your entries.	{name} envia el formulari a {url}; Leafcog no envia dades de formularis. Desa el document per conservar les dades introduïdes.
 	Export stopped: {e}	Exportació aturada: {e}
 	Exported 1 image	S'ha exportat 1 imatge
 	Exported {n} images	S'han exportat {n} imatges
@@ -1718,7 +1718,7 @@ action wizard	Start	Inicia
 	Couldn't open {name}: {e}	No s'ha pogut obrir {name}: {e}
 	Couldn't read {name}: {e}	No s'ha pogut llegir {name}: {e}
 	Portable mode is off: {folder} can't be written ({error}). Settings are kept in your user folder instead.	El mode portàtil està desactivat: no es pot escriure a {folder} ({error}). La configuració es conserva a la carpeta d'usuari.
-	Folioscope is drawing without a graphics processor, so it may be slow. Updating the graphics driver may help.	Folioscope dibuixa sense processador gràfic, de manera que pot anar lent. Pot ajudar actualitzar el controlador gràfic.
+	Leafcog is drawing without a graphics processor, so it may be slow. Updating the graphics driver may help.	Leafcog dibuixa sense processador gràfic, de manera que pot anar lent. Pot ajudar actualitzar el controlador gràfic.
 	Couldn't save: {e}	No s'ha pogut desar: {e}
 	Downloading attachments on the web arrives with M3.10 ({n} bytes ready)	La baixada d'adjunts a la web arriba amb M3.10 ({n} bytes preparats)
 	`{command}` {when}	`{command}` {when}
@@ -1792,8 +1792,8 @@ action wizard	Start	Inicia
 	Signed and all signatures are valid.	Signat i totes les signatures són vàlides.
 	At least one signature has problems.	Almenys una signatura té problemes.
 	This document is secured. Some changes are restricted by its security settings.	Aquest document està protegit. Alguns canvis estan restringits per la seva configuració de seguretat.
-	This is a dynamic XFA form, which Folioscope can't display yet. What you see is the file's placeholder page.	Aquest és un formulari XFA dinàmic, que Folioscope encara no pot mostrar. El que veus és la pàgina de substitució del fitxer.
-	This form also contains XFA data, which Folioscope doesn't read yet. You can fill its fields, but Acrobat may show the XFA values instead.	Aquest formulari també conté dades XFA, que Folioscope encara no llegeix. Pots emplenar-ne els camps, però Acrobat pot mostrar els valors XFA.
+	This is a dynamic XFA form, which Leafcog can't display yet. What you see is the file's placeholder page.	Aquest és un formulari XFA dinàmic, que Leafcog encara no pot mostrar. El que veus és la pàgina de substitució del fitxer.
+	This form also contains XFA data, which Leafcog doesn't read yet. You can fill its fields, but Acrobat may show the XFA values instead.	Aquest formulari també conté dades XFA, que Leafcog encara no llegeix. Pots emplenar-ne els camps, però Acrobat pot mostrar els valors XFA.
 	This document contains {n} interactive form fields.	Aquest document conté {n} camps de formulari interactius.
 	This file was damaged and has been repaired. Saving keeps the repaired version.	Aquest fitxer estava malmès i s'ha reparat. En desar, es conserva la versió reparada.
 	Dismiss	Descarta
@@ -1842,7 +1842,7 @@ action wizard	Start	Inicia
 	there are no pages to print	no hi ha pàgines per imprimir
 	the document has no tags	el document no té etiquetes
 	{0}: {1}	{0}: {1}
-	the text recognition models are not installed (reinstall Folioscope, or set PDFKRAFT_MODELS to the folder that holds them)	els models de reconeixement de text no estan instal·lats (reinstal·la Folioscope o defineix PDFKRAFT_MODELS amb la carpeta que els conté)
+	the text recognition models are not installed (reinstall Leafcog, or set PDFKRAFT_MODELS to the folder that holds them)	els models de reconeixement de text no estan instal·lats (reinstal·la Leafcog o defineix PDFKRAFT_MODELS amb la carpeta que els conté)
 	the image is empty	la imatge és buida
 	this file isn't XFDF, FDF, XML or text form data	aquest fitxer no és de dades de formulari XFDF, FDF, XML ni de text
 	nothing in the file matches this document	res del fitxer coincideix amb aquest document
@@ -2108,7 +2108,7 @@ action wizard	Start	Inicia
 	% of all commits	% de totes les contribucions
 	Lines +/−	Línies +/−
 	@{login}: {prs} PRs, {commits} commits, +{added} / −{deleted} lines (Δ {delta}), +{bin_added} / −{bin_deleted} binary assets, {first} – {last}	@{login}: {prs} PR, {commits} contribucions, +{added} / −{deleted} línies (Δ {delta}), +{bin_added} / −{bin_deleted} recursos binaris, {first} – {last}
-	Reopen the files that were open when Folioscope last closed	Reobre els fitxers que eren oberts l'última vegada que es va tancar Folioscope
+	Reopen the files that were open when Leafcog last closed	Reobre els fitxers que eren oberts l'última vegada que es va tancar Leafcog
 	Add {what}	Afegeix {what}
 	Use {what}	Utilitza {what}
 	Place saved {what}	Col·loca {what} desats
@@ -2116,8 +2116,8 @@ action wizard	Start	Inicia
 	A link	Un enllaç
 	A button	Un botó
 	A script	Un script
-	{who} in this document tried to open an address Folioscope won't open: {e}.	{who} d'aquest document ha intentat obrir una adreça que Folioscope no obre: {e}.
-	{who} in this document tried to open an address Folioscope won't open: {e}. Only web (http, https) and email (mailto) links open from documents.	{who} d'aquest document ha intentat obrir una adreça que Folioscope no obre: {e}. Als documents només s'hi poden obrir enllaços web (http, https) i de correu electrònic (mailto).
+	{who} in this document tried to open an address Leafcog won't open: {e}.	{who} d'aquest document ha intentat obrir una adreça que Leafcog no obre: {e}.
+	{who} in this document tried to open an address Leafcog won't open: {e}. Only web (http, https) and email (mailto) links open from documents.	{who} d'aquest document ha intentat obrir una adreça que Leafcog no obre: {e}. Als documents només s'hi poden obrir enllaços web (http, https) i de correu electrònic (mailto).
 	Another file dialog is still open. Finish with it first.	Hi ha un altre diàleg de fitxers obert. Acaba'l primer.
 	Couldn't show the file picker. Please try again.	No s'ha pogut mostrar el selector de fitxers. Torna-ho a provar.
 	The document changed while you were choosing a file, so nothing was changed.	El document ha canviat mentre triaves un fitxer, de manera que no s'ha modificat res.
@@ -2168,8 +2168,8 @@ action wizard	Start	Inicia
 	For page sizes and margins.	Per a les mides de pàgina i els marges.
 	The PDF text fonts can't draw “{c}” ({code}). Choose supported text.	Els tipus de lletra de text del PDF no poden dibuixar “{c}” ({code}). Tria un text compatible.
 	The standard fonts can't draw “{c}” ({code}). Only Western European characters can be added as text for now.	Els tipus de lletra estàndard no poden dibuixar “{c}” ({code}). De moment només es poden afegir com a text caràcters d'Europa occidental.
-	This field's font can't draw “{c}” ({code}), so Folioscope shows ? in its place. The value is saved, and other PDF viewers redraw the field from it.	El tipus de lletra d'aquest camp no pot dibuixar “{c}” ({code}), de manera que Folioscope hi mostra un ?. El valor es desa i altres visors de PDF tornen a dibuixar el camp a partir d'ell.
-	The fonts Folioscope writes with can't draw “{c}” ({code}), so it shows as ? in every PDF viewer. The text is saved.	Els tipus de lletra amb què escriu Folioscope no poden dibuixar “{c}” ({code}), de manera que es mostra com a ? a tots els visors de PDF. El text es desa.
+	This field's font can't draw “{c}” ({code}), so Leafcog shows ? in its place. The value is saved, and other PDF viewers redraw the field from it.	El tipus de lletra d'aquest camp no pot dibuixar “{c}” ({code}), de manera que Leafcog hi mostra un ?. El valor es desa i altres visors de PDF tornen a dibuixar el camp a partir d'ell.
+	The fonts Leafcog writes with can't draw “{c}” ({code}), so it shows as ? in every PDF viewer. The text is saved.	Els tipus de lletra amb què escriu Leafcog no poden dibuixar “{c}” ({code}), de manera que es mostra com a ? a tots els visors de PDF. El text es desa.
 	Open arrow	Fletxa oberta
 	Closed arrow	Fletxa tancada
 	Butt	Pla
@@ -2266,7 +2266,7 @@ action wizard	Start	Inicia
 	The signature's byte range does not exclude exactly its contents.	L'interval de bytes de la signatura no exclou exactament el seu contingut.
 	The signature contents are not hexadecimal.	El contingut de la signatura no és hexadecimal.
 	The signature could not be read ({}).	No s'ha pogut llegir la signatura ({}).
-	Folioscope can't check this signature yet: {}.	Folioscope encara no pot comprovar aquesta signatura: {}.
+	Leafcog can't check this signature yet: {}.	Leafcog encara no pot comprovar aquesta signatura: {}.
 	The signature uses the legacy adbe.x509.rsa_sha1 format.	La signatura utilitza el format antic adbe.x509.rsa_sha1.
 	The signature is BER-encoded (indefinite lengths) rather than DER; it was read leniently.	La signatura està codificada en BER (longituds indefinides) en lloc de DER; s'ha llegit de manera permissiva.
 	The signed content is a constructed (segmented) OCTET STRING, as BER allows; it was read anyway.	El contingut signat és un OCTET STRING construït (segmentat), com permet el BER; s'ha llegit igualment.
@@ -2288,9 +2288,9 @@ action wizard	Start	Inicia
 	The signer's certificate was not valid at the time of signing.	El certificat del signant no era vàlid en el moment de signar.
 	The signer's certificate does not allow digital signatures (its key usage has neither digital signature nor non-repudiation).	El certificat del signant no permet signatures digitals (el seu ús de clau no inclou ni signatura digital ni no repudi).
 	The signer's certificate is not issued for signing documents (its extended key usage has no document-signing purpose).	El certificat del signant no s'ha emès per signar documents (el seu ús estès de clau no inclou el propòsit de signatura de documents).
-	The signer's certificate has critical extensions Folioscope does not recognize ({}).	El certificat del signant té extensions crítiques que Folioscope no reconeix ({}).
+	The signer's certificate has critical extensions Leafcog does not recognize ({}).	El certificat del signant té extensions crítiques que Leafcog no reconeix ({}).
 	The certificate of {} is not a CA certificate that may issue certificates, so it is not used to vouch for {}.	El certificat de {} no és un certificat de CA que pugui emetre certificats, de manera que no s'utilitza per avalar {}.
-	The certificate of {} has critical extensions Folioscope does not recognize, so it is not used to vouch for {}.	The certificate of {} has critical extensions Folioscope does not recognize, so it is not used to vouch for {}.
+	The certificate of {} has critical extensions Leafcog does not recognize, so it is not used to vouch for {}.	The certificate of {} has critical extensions Leafcog does not recognize, so it is not used to vouch for {}.
 	The certificate of {} does not allow this many CA certificates below it (path length), so it is not used to vouch for {}.	El certificat de {} no permet tants certificats de CA per sota seu (longitud de camí), de manera que no s'utilitza per avalar {}.
 	The certificate of {} was not valid at the time of signing, so it is not used to vouch for {}.	El certificat de {} no era vàlid en el moment de signar, de manera que no s'utilitza per avalar {}.
 	The signer's identity is unknown because it has not been included in your list of trusted certificates and none of its parent certificates are trusted certificates.	La identitat del signant és desconeguda perquè no s'ha inclòs a la llista de certificats de confiança i cap dels seus certificats pare és un certificat de confiança.
@@ -2426,7 +2426,7 @@ animation effects	Off	Desactivats
 	no output folder was chosen	no s'ha triat cap carpeta de sortida
 @plural	Downloaded {n} PDF|Downloaded {n} PDFs	S'ha baixat {n} PDF|S'han baixat {n} PDF
 	Scan	Escaneja
-	Sign a sheet of white paper and take a photo of it in bright, even light (use the flash). Choose the photo or drop it here: Folioscope finds the signature and removes the paper.	Signa un full de paper blanc i fes-ne una foto amb llum intensa i uniforme (utilitza el flaix). Tria la foto o deixa-la anar aquí: Folioscope troba la signatura i elimina el paper.
+	Sign a sheet of white paper and take a photo of it in bright, even light (use the flash). Choose the photo or drop it here: Leafcog finds the signature and removes the paper.	Signa un full de paper blanc i fes-ne una foto amb llum intensa i uniforme (utilitza el flaix). Tria la foto o deixa-la anar aquí: Leafcog troba la signatura i elimina el paper.
 	Choose photo…	Tria una foto…
 	No photo chosen	No s'ha triat cap foto
 	Photo	Foto

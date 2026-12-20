@@ -1,0 +1,13 @@
+Leafcog app icon (leafcog.svg and every file derived from it in this directory:
+leafcog-1024.png, leafcog.icns, leafcog.ico, leafcog-document.ico,
+hicolor/*/apps/io.leafcog.Leafcog.*) and the browser extension icons
+(extension/leafcog-capture/icons/).
+
+Original geometric artwork made for Leafcog (a leaf-shaped page framed by crop marks on a
+forest-green tile; no third-party material, nothing from the PDFKraft or PdfCraft marks). Licensed like the
+rest of the source, under either of
+
+  * Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+  * MIT license (https://opensource.org/licenses/MIT)
+
+at your option.

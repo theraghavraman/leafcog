@@ -4022,7 +4022,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "craft-quit",
@@ -4046,7 +4046,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-a11y"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "pdfkraft-content",
  "pdfkraft-cos",
@@ -4058,7 +4058,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-annot"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "hayro-syntax",
  "pdfkraft-cos",
@@ -4069,7 +4069,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-audit"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "pdfkraft-content",
  "pdfkraft-cos",
@@ -4080,7 +4080,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-automation"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "base64 0.23.1",
  "flate2",
@@ -4102,7 +4102,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-cli"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "base64 0.23.1",
  "pdfkraft-audit",
@@ -4120,11 +4120,11 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-compare"
-version = "0.14.2"
+version = "0.1.1"
 
 [[package]]
 name = "pdfkraft-content"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "hayro-syntax",
  "pdfkraft-cos",
@@ -4132,7 +4132,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-cos"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "hayro-syntax",
@@ -4147,7 +4147,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-create"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "encoding_rs",
  "hayro-syntax",
@@ -4163,7 +4163,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-crypt"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "aes",
  "md-5",
@@ -4175,7 +4175,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-edit"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "hayro-syntax",
  "kurbo 0.13.1",
@@ -4190,7 +4190,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-engine"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "craft-docpath",
@@ -4233,14 +4233,14 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-export"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "flate2",
 ]
 
 [[package]]
 name = "pdfkraft-filters"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "flate2",
  "proptest",
@@ -4250,7 +4250,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-fonts"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "harfrust",
  "pdfkraft-cos",
@@ -4260,7 +4260,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-forms"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "hayro-syntax",
  "pdfkraft-content",
@@ -4273,11 +4273,11 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-geom"
-version = "0.14.2"
+version = "0.1.1"
 
 [[package]]
 name = "pdfkraft-js"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "boa_engine",
  "chrono",
@@ -4285,7 +4285,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-measure"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "pdfkraft-annot",
  "pdfkraft-content",
@@ -4298,14 +4298,14 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-model"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "pdfkraft-cos",
 ]
 
 [[package]]
 name = "pdfkraft-ocr"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "ocrs",
  "pdfkraft-fonts",
@@ -4315,7 +4315,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-optimize"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "image",
  "pdfkraft-annot",
@@ -4330,11 +4330,11 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-oracle"
-version = "0.14.2"
+version = "0.1.1"
 
 [[package]]
 name = "pdfkraft-organize"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "hayro-syntax",
  "pdfkraft-content",
@@ -4345,7 +4345,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-platform"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "async-channel",
  "futures-lite",
@@ -4355,7 +4355,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-preflight"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "flate2",
  "pdfkraft-content",
@@ -4366,7 +4366,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-print"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "craft-print",
  "pdfkraft-content",
@@ -4378,7 +4378,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-redact"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "pdfkraft-annot",
  "pdfkraft-content",
@@ -4394,7 +4394,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-render"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "bytemuck",
  "flate2",
@@ -4413,7 +4413,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-sign"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "aes",
  "aws-lc-rs",
@@ -4449,11 +4449,11 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-testkit"
-version = "0.14.2"
+version = "0.1.1"
 
 [[package]]
 name = "pdfkraft-ui-egui"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "arboard",
  "base64 0.23.1",
@@ -4502,7 +4502,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-web"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "eframe",
  "egui",
@@ -4514,7 +4514,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-xfa"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "base64 0.23.1",
  "image",
@@ -4528,7 +4528,7 @@ dependencies = [
 
 [[package]]
 name = "pdfkraft-xfdf"
-version = "0.14.2"
+version = "0.1.1"
 dependencies = [
  "pdfkraft-annot",
  "pdfkraft-cos",

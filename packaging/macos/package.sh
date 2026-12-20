@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Build, sign and (optionally) notarize the macOS release artifacts:
 #
-#   $DIST/folioscope-<version>-macos-<arch>.dmg        Folioscope.app on a drag-to-Applications DMG
-#   $DIST/folioscope-cli-<version>-macos-<arch>.zip    the headless CLI (binary name pdfkraft-cli)
+#   $DIST/leafcog-<version>-macos-<arch>.dmg        Leafcog.app on a drag-to-Applications DMG
+#   $DIST/leafcog-cli-<version>-macos-<arch>.zip    the headless CLI (binary name pdfkraft-cli)
 #
 # Usage: packaging/macos/package.sh [--arch universal|aarch64|x86_64] [--skip-build]
 #
@@ -39,9 +39,9 @@ export MACOSX_DEPLOYMENT_TARGET=11.0
 IDENTITY="${MACOS_SIGN_IDENTITY:--}"
 SHORT_VERSION="${VERSION%%-*}"
 WORK="$CARGO_TARGET_DIR/macos-package"
-APP="$WORK/Folioscope.app"
-DMG="$DIST/folioscope-$VERSION-macos-$ARCH.dmg"
-CLI_ZIP="$DIST/folioscope-cli-$VERSION-macos-$ARCH.zip"
+APP="$WORK/Leafcog.app"
+DMG="$DIST/leafcog-$VERSION-macos-$ARCH.dmg"
+CLI_ZIP="$DIST/leafcog-cli-$VERSION-macos-$ARCH.zip"
 
 NOTARIZE=0
 if [[ "$IDENTITY" = "-" ]]; then
@@ -52,7 +52,7 @@ else
   warn "macOS: APPLE_ID / APPLE_PASSWORD / APPLE_TEAM_ID incomplete; signed but not notarized"
 fi
 
-echo "==> Folioscope $VERSION for macOS ($ARCH), identity: $IDENTITY, notarize: $NOTARIZE"
+echo "==> Leafcog $VERSION for macOS ($ARCH), identity: $IDENTITY, notarize: $NOTARIZE"
 
 # ---- build -------------------------------------------------------------------------------------
 if [[ "$SKIP_BUILD" = 0 ]]; then
@@ -101,8 +101,8 @@ notarize() {
 echo "==> assembling $APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 # Executable and icon carry the display name (CFBundleExecutable / CFBundleIconFile).
-cp "$WORK/bin/pdfkraft" "$APP/Contents/MacOS/Folioscope"
-cp "$ROOT/assets/app-icon/folioscope.icns" "$APP/Contents/Resources/Folioscope.icns"
+cp "$WORK/bin/pdfkraft" "$APP/Contents/MacOS/Leafcog"
+cp "$ROOT/assets/app-icon/leafcog.icns" "$APP/Contents/Resources/Leafcog.icns"
 # Required embedded-font notices are independent of optional font inputs.
 cp "$ROOT/NOTICE" "$APP/Contents/Resources/NOTICE"
 # The standard About panel (PDFKraft menu > About PDFKraft) shows Credits.rtf under the version:
@@ -120,13 +120,13 @@ printf 'APPL????' >"$APP/Contents/PkgInfo"
 
 # Sign inside-out: nested code first, then the bundle itself (no --deep on the final signature).
 # Today the only nested code is the main executable; frameworks/helpers would be signed here too.
-sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/Folioscope"
+sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP/Contents/MacOS/Leafcog"
 sign --options runtime --entitlements "$HERE/entitlements.plist" "$APP"
 codesign --verify --strict --deep --verbose=2 "$APP"
 
 if [[ "$NOTARIZE" = 1 ]]; then
-  ditto -c -k --keepParent "$APP" "$WORK/Folioscope-notarize.zip"
-  notarize "$WORK/Folioscope-notarize.zip"
+  ditto -c -k --keepParent "$APP" "$WORK/Leafcog-notarize.zip"
+  notarize "$WORK/Leafcog-notarize.zip"
   xcrun stapler staple "$APP"
   xcrun stapler validate "$APP"
   spctl --assess --type execute -vvv "$APP"
@@ -136,7 +136,7 @@ fi
 echo "==> building $DMG"
 STAGE="$WORK/dmg"
 mkdir -p "$STAGE"
-ditto "$APP" "$STAGE/Folioscope.app"
+ditto "$APP" "$STAGE/Leafcog.app"
 ln -s /Applications "$STAGE/Applications"
 # Finder window layout: background, icon size and positions (packaging/macos/dmg/README.md).
 mkdir -p "$STAGE/.background"
@@ -163,7 +163,7 @@ hdiutil_retry() {
     sleep $((attempt * 10))
   done
 }
-hdiutil_retry create create -srcfolder "$STAGE" -volname "Folioscope" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG"
+hdiutil_retry create create -srcfolder "$STAGE" -volname "Leafcog" -fs HFS+ -format UDZO -imagekey zlib-level=9 -ov "$DMG"
 sign "$DMG"
 codesign --verify --strict --verbose=2 "$DMG"
 # The app inside the image must still pass --strict, so a makehybrid-style regression can't ship.
@@ -171,7 +171,7 @@ MOUNT="$WORK/dmg-check"
 rm -rf "$MOUNT"
 mkdir -p "$MOUNT"
 hdiutil_retry attach attach -nobrowse -readonly -mountpoint "$MOUNT" "$DMG" >/dev/null
-if ! codesign --verify --strict --deep --verbose=2 "$MOUNT/Folioscope.app"; then
+if ! codesign --verify --strict --deep --verbose=2 "$MOUNT/Leafcog.app"; then
   hdiutil_retry detach detach "$MOUNT" >/dev/null || true
   exit 1
 fi

@@ -1,17 +1,17 @@
-// Node tests for Folioscope Capture's browser-independent parts: the capture orchestration
+// Node tests for Leafcog Capture's browser-independent parts: the capture orchestration
 // against a simulated tab (scrolling, fixed headers, lazy images, cancel, tab switches, very tall
 // pages, pixel density 1 and 2), the stitching arithmetic at pixel level, and the encoders.
-// Run: node --test extension/tests/   (writes sample files to $FOLIOSCOPE_TEST_OUT if set)
+// Run: node --test extension/tests/   (writes sample files to $LEAFCOG_TEST_OUT if set)
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { captureFullPage, captureRegion, captureVisibleArea } from '../folioscope-capture/lib/capture-core.js';
-import { encodeImagePdf, encodePngStreaming, encodeTiff, packBits, unpackBits, withPhys, pngInfo, crc32 } from '../folioscope-capture/lib/encoders.js';
-import { LIMITS, fullPagePlan, outputSize, paginate, placeSection, scalingOf, sectionStops, formatProblem } from '../folioscope-capture/lib/layout.js';
+import { captureFullPage, captureRegion, captureVisibleArea } from '../leafcog-capture/lib/capture-core.js';
+import { encodeImagePdf, encodePngStreaming, encodeTiff, packBits, unpackBits, withPhys, pngInfo, crc32 } from '../leafcog-capture/lib/encoders.js';
+import { LIMITS, fullPagePlan, outputSize, paginate, placeSection, scalingOf, sectionStops, formatProblem } from '../leafcog-capture/lib/layout.js';
 
-const OUT = process.env.FOLIOSCOPE_TEST_OUT;
+const OUT = process.env.LEAFCOG_TEST_OUT;
 if (OUT) fs.mkdirSync(OUT, { recursive: true });
 
 /** A simulated tab: a page `height` CSS px tall with a fixed header and lazy images. */

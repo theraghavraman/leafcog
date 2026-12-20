@@ -2,7 +2,7 @@
 # (context <TAB> source <TAB> translation; @id, @plural and other contexts; escapes \n \t \\).
 # Plural forms (see `plural_none` in i18n/mod.rs): one form.
 #
-# Clean-room: clean-room translations of Folioscope's English UI labels, no proprietary localisation resources.
+# Clean-room: clean-room translations of Leafcog's English UI labels, no proprietary localisation resources.
 
 	Menu	Menü
 	File	Dosya
@@ -122,14 +122,14 @@
 	Previous page	Önceki sayfa
 	Current page — type a page number or label (such as iv) and press Enter	Geçerli sayfa — bir sayfa numarası veya etiketi (örneğin iv) yazıp Enter'a basın
 	Zoom — type a percentage and press Enter	Yakınlaştırma — bir yüzde yazıp Enter tuşuna basın
-	Welcome to Folioscope	Folioscope'a Hoş Geldiniz
+	Welcome to Leafcog	Leafcog'a Hoş Geldiniz
 	Recommended tools	Önerilen araçlar
 	Use now	Şimdi kullan
 	Open file	Dosya aç
 	Recent	Son kullanılanlar
-	Files you open in Folioscope appear here. Drop a PDF anywhere to open it.	Folioscope'ta açtığınız dosyalar burada görünür. Açmak için bir PDF'i herhangi bir yere bırakın.
+	Files you open in Leafcog appear here. Drop a PDF anywhere to open it.	Leafcog'ta açtığınız dosyalar burada görünür. Açmak için bir PDF'i herhangi bir yere bırakın.
 	Privacy	Gizlilik
-	Folioscope works offline. No telemetry, no account, and no cloud processing unless you add a provider.	Folioscope çevrimdışı çalışır. Bir sağlayıcı eklemediğiniz sürece telemetri yok, hesap yok ve bulut işleme yok.
+	Leafcog works offline. No telemetry, no account, and no cloud processing unless you add a provider.	Leafcog çevrimdışı çalışır. Bir sağlayıcı eklemediğiniz sürece telemetri yok, hesap yok ve bulut işleme yok.
 	Scripts run in a sandbox without file or network access. With JavaScript off, Acrobat's standard format, validate and calculate functions still work.	Komut dosyaları dosya veya ağ erişimi olmadan yalıtılmış alanda (sandbox) çalışır. JavaScript kapalıyken bile Acrobat'ın standart biçimlendirme, doğrulama ve hesaplama işlevleri çalışmaya devam eder.
 	Back to all tools	Tüm araçlara geri dön
 	Close panel	Paneli kapat
@@ -276,9 +276,9 @@
 	Split document…	Belgeyi böl…
 	Number pages…	Sayfaları numaralandır…
 	Keyboard shortcuts	Klavye kısayolları
-	Folioscope on GitHub	GitHub'da Folioscope
+	Leafcog on GitHub	GitHub'da Leafcog
 	Check for updates…	Güncellemeleri denetle…
-	About Folioscope	Folioscope hakkında
+	About Leafcog	Leafcog hakkında
 	Export a PDF	PDF'i dışa aktar
 	Export to	Şuraya aktar
 	Microsoft Word (.docx)	Microsoft Word (.docx)
@@ -766,9 +766,9 @@
 	Check for updates	Güncellemeleri denetle
 	No check has run yet.	Henüz denetim yapılmadı.
 	Checking for a newer version…	Daha yeni bir sürüm denetleniyor…
-	Folioscope {v} is available.	Folioscope {v} kullanılabilir.
+	Leafcog {v} is available.	Leafcog {v} kullanılabilir.
 	You have version {c}. Download the new version from its release page.	{c} sürümüne sahipsiniz. Yeni sürümü sürüm sayfasından indirin.
-	Folioscope {c} is up to date.	Folioscope {c} güncel.
+	Leafcog {c} is up to date.	Leafcog {c} güncel.
 	Couldn't check for updates: {e}	Güncellemeler denetlenemedi: {e}
 	You have version {c}. All releases are listed at {page}.	{c} sürümüne sahipsiniz. Tüm sürümler {page} adresinde listelenmiştir.
 	Asks GitHub for the latest release. Nothing is downloaded or installed automatically.	En son sürüm için GitHub'ı sorgular. Hiçbir şey otomatik olarak indirilmez veya kurulmaz.
@@ -884,8 +884,8 @@
 	No changes allowed	Değişikliğe izin verilmez
 	Annotations, form fill-in, and digital signatures	Açıklamalar, form doldurma ve dijital imzalar
 	Form fill-in and digital signatures	Form doldurma ve dijital imzalar
-	The key is in the macOS Keychain, which may ask to allow Folioscope to use it.	Anahtar macOS Anahtar Zinciri'ndedir ve Folioscope'ın kullanmasına izin vermenizi isteyebilir.
-	The key is in the Windows certificate store, which may ask to allow Folioscope to use it.	Anahtar Windows sertifika deposundadır ve Folioscope'ın kullanmasına izin vermenizi isteyebilir.
+	The key is in the macOS Keychain, which may ask to allow Leafcog to use it.	Anahtar macOS Anahtar Zinciri'ndedir ve Leafcog'ın kullanmasına izin vermenizi isteyebilir.
+	The key is in the Windows certificate store, which may ask to allow Leafcog to use it.	Anahtar Windows sertifika deposundadır ve Leafcog'ın kullanmasına izin vermenizi isteyebilir.
 	Digital ID password	Dijital kimlik parolası
 	Back	Geri
 	Validate all	Tümünü doğrula
@@ -1253,7 +1253,7 @@
 	Downsample to	Şu değere alt örnekle:
 	Also recognize pages that already have text	Zaten metin içeren sayfaları da tanı
 	Pictures on those pages are recognized too; words already in the page's text are not added again	Bu sayfalardaki resimler de tanınır; sayfanın metninde zaten bulunan sözcükler yeniden eklenmez
-	Text recognition isn't installed: its model files are missing. Reinstall Folioscope, or set PDFKRAFT_MODELS to the folder that holds them.	Metin tanıma yüklü değil: model dosyaları eksik. Folioscope'ı yeniden yükleyin veya PDFKRAFT_MODELS ortam değişkenini bunları içeren klasöre ayarlayın.
+	Text recognition isn't installed: its model files are missing. Reinstall Leafcog, or set PDFKRAFT_MODELS to the folder that holds them.	Metin tanıma yüklü değil: model dosyaları eksik. Leafcog'ı yeniden yükleyin veya PDFKRAFT_MODELS ortam değişkenini bunları içeren klasöre ayarlayın.
 	Settings	Ayarlar
 	Optional	İsteğe bağlı
 	Planned · {m}	Planlandı · {m}
@@ -1399,7 +1399,7 @@
 	Anyone opening the document will need this password. It's applied when you save.	Belgeyi açan herkesin bu parolaya ihtiyacı olacaktır. Kaydettiğinizde uygulanır.
 	The document opens without a password; this password is needed to change the restrictions. It's applied when you save.	Belge parola olmadan açılır; kısıtlamaları değiştirmek için bu parola gerekir. Kaydettiğinizde uygulanır.
 	Recover unsaved documents?	Kaydedilmemiş belgeler kurtarılsın mı?
-	Folioscope didn't shut down normally. These documents had changes that were autosaved:	Folioscope normal şekilde kapanmadı. Bu belgelerde otomatik olarak kaydedilen değişiklikler vardı:
+	Leafcog didn't shut down normally. These documents had changes that were autosaved:	Leafcog normal şekilde kapanmadı. Bu belgelerde otomatik olarak kaydedilen değişiklikler vardı:
 	just now	az önce
 	{n} min ago	{n} dk önce
 	{n} h ago	{n} sa önce
@@ -1556,10 +1556,10 @@
 	On the web, open or drop an image to convert it	Web'de dönüştürmek için bir resim açın veya sürükleyip bırakın
 	Couldn't optimize the file: {e}	Dosya en iyileştirilemedi: {e}
 	Couldn't write {path}: {e}	{path} yazılamadı: {e}
-	The form asks to be submitted to {u}; Folioscope doesn't send form data. Save the document to keep your entries.	Form {u} adresine gönderilmek isteniyor; Folioscope form verilerini göndermez. Girdilerinizi korumak için belgeyi kaydedin.
+	The form asks to be submitted to {u}; Leafcog doesn't send form data. Save the document to keep your entries.	Form {u} adresine gönderilmek isteniyor; Leafcog form verilerini göndermez. Girdilerinizi korumak için belgeyi kaydedin.
 	This PDF uses the unsupported {s} action.	Bu PDF desteklenmeyen {s} eylemini kullanıyor.
 	{name}: the {other} action isn't supported yet	{name}: {other} eylemi henüz desteklenmiyor
-	{name} submits the form to {url}; Folioscope doesn't send form data. Save the document to keep your entries.	{name} formu {url} adresine gönderiyor; Folioscope form verilerini göndermez. Girdilerinizi korumak için belgeyi kaydedin.
+	{name} submits the form to {url}; Leafcog doesn't send form data. Save the document to keep your entries.	{name} formu {url} adresine gönderiyor; Leafcog form verilerini göndermez. Girdilerinizi korumak için belgeyi kaydedin.
 	Export stopped: {e}	Dışa aktarma durduruldu: {e}
 	Exported 1 image	1 resim dışa aktarıldı
 	Exported {n} images	{n} resim dışa aktarıldı
@@ -1660,7 +1660,7 @@
 	Couldn't open {name}: {e}	{name} açılamadı: {e}
 	Couldn't read {name}: {e}	{name} okunamadı: {e}
 	Portable mode is off: {folder} can't be written ({error}). Settings are kept in your user folder instead.	Taşınabilir mod kapalı: {folder} konumuna yazılamıyor ({error}). Ayarlar bunun yerine kullanıcı klasörünüzde tutulur.
-	Folioscope is drawing without a graphics processor, so it may be slow. Updating the graphics driver may help.	Folioscope grafik işlemcisi olmadan çizim yapıyor, bu nedenle yavaş olabilir. Grafik sürücüsünü güncellemek yardımcı olabilir.
+	Leafcog is drawing without a graphics processor, so it may be slow. Updating the graphics driver may help.	Leafcog grafik işlemcisi olmadan çizim yapıyor, bu nedenle yavaş olabilir. Grafik sürücüsünü güncellemek yardımcı olabilir.
 	Couldn't save: {e}	Kaydedilemedi: {e}
 	Downloading attachments on the web arrives with M3.10 ({n} bytes ready)	Web'de ek indirme M3.10 ile sunulacaktır ({n} bayt hazır)
 	`{command}` {when}	`{command}` {when}
@@ -1728,8 +1728,8 @@
 	Signed and all signatures are valid.	İmzalandı ve tüm imzalar geçerli.
 	At least one signature has problems.	En az bir imzada sorun var.
 	This document is secured. Some changes are restricted by its security settings.	Bu belge güvenlidir. Bazı değişiklikler güvenlik ayarlarıyla kısıtlanmıştır.
-	This is a dynamic XFA form, which Folioscope can't display yet. What you see is the file's placeholder page.	Bu, Folioscope'ın henüz görüntüleyemediği dinamik bir XFA formudur. Gördüğünüz şey dosyanın yer tutucu sayfasıdır.
-	This form also contains XFA data, which Folioscope doesn't read yet. You can fill its fields, but Acrobat may show the XFA values instead.	Bu form aynı zamanda Folioscope'ın henüz okumadığı XFA verilerini de içerir. Alanlarını doldurabilirsiniz ancak Acrobat bunun yerine XFA değerlerini gösterebilir.
+	This is a dynamic XFA form, which Leafcog can't display yet. What you see is the file's placeholder page.	Bu, Leafcog'ın henüz görüntüleyemediği dinamik bir XFA formudur. Gördüğünüz şey dosyanın yer tutucu sayfasıdır.
+	This form also contains XFA data, which Leafcog doesn't read yet. You can fill its fields, but Acrobat may show the XFA values instead.	Bu form aynı zamanda Leafcog'ın henüz okumadığı XFA verilerini de içerir. Alanlarını doldurabilirsiniz ancak Acrobat bunun yerine XFA değerlerini gösterebilir.
 	This document contains {n} interactive form fields.	Bu belge {n} etkileşimli form alanı içeriyor.
 	This file was damaged and has been repaired. Saving keeps the repaired version.	Bu dosya hasarlıydı ve onarıldı. Kaydetmek onarılan sürümü korur.
 	Dismiss	Kapat
@@ -1778,7 +1778,7 @@
 	there are no pages to print	yazdırılacak sayfa yok
 	the document has no tags	belgenin etiketi yok
 	{0}: {1}	{0}: {1}
-	the text recognition models are not installed (reinstall Folioscope, or set PDFKRAFT_MODELS to the folder that holds them)	metin tanıma modelleri yüklü değil (Folioscope'ı yeniden yükleyin veya PDFKRAFT_MODELS değişkenini bunları içeren klasöre ayarlayın)
+	the text recognition models are not installed (reinstall Leafcog, or set PDFKRAFT_MODELS to the folder that holds them)	metin tanıma modelleri yüklü değil (Leafcog'ı yeniden yükleyin veya PDFKRAFT_MODELS değişkenini bunları içeren klasöre ayarlayın)
 	the image is empty	resim boş
 	this file isn't XFDF, FDF, XML or text form data	bu dosya XFDF, FDF, XML veya metin form verisi değil
 	nothing in the file matches this document	dosyadaki hiçbir şey bu belgeyle eşleşmiyor
@@ -2143,7 +2143,7 @@ comment menu	Edit	Düzenle
 signature pad	Type	Yaz
 certificate	Subject	Konu
 action wizard	Start	Başlat
-	Reopen the files that were open when Folioscope last closed	Folioscope en son kapatıldığında açık olan dosyaları yeniden aç
+	Reopen the files that were open when Leafcog last closed	Leafcog en son kapatıldığında açık olan dosyaları yeniden aç
 	Restore the last view (page, zoom and page display) when a document is opened again	Bir belge yeniden açıldığında son görünümü (sayfa, yakınlaştırma ve sayfa görünümü) geri yükle
 	Add {what}	{what} ekle
 	Use {what}	{what} kullan
@@ -2152,8 +2152,8 @@ action wizard	Start	Başlat
 	A link	Bir bağlantı
 	A button	Bir düğme
 	A script	Bir komut dosyası
-	{who} in this document tried to open an address Folioscope won't open: {e}.	Bu belgedeki {who}, Folioscope'ın açamayacağı bir adresi açmaya çalıştı: {e}.
-	{who} in this document tried to open an address Folioscope won't open: {e}. Only web (http, https) and email (mailto) links open from documents.	Bu belgedeki {who}, Folioscope'ın açamayacağı bir adresi açmaya çalıştı: {e}. Belgelerden yalnızca web (http, https) ve e-posta (mailto) bağlantıları açılır.
+	{who} in this document tried to open an address Leafcog won't open: {e}.	Bu belgedeki {who}, Leafcog'ın açamayacağı bir adresi açmaya çalıştı: {e}.
+	{who} in this document tried to open an address Leafcog won't open: {e}. Only web (http, https) and email (mailto) links open from documents.	Bu belgedeki {who}, Leafcog'ın açamayacağı bir adresi açmaya çalıştı: {e}. Belgelerden yalnızca web (http, https) ve e-posta (mailto) bağlantıları açılır.
 	Another file dialog is still open. Finish with it first.	Başka bir dosya iletişim kutusu hala açık. Önce onu tamamlayın.
 	Couldn't show the file picker. Please try again.	Dosya seçici gösterilemedi. Lütfen tekrar deneyin.
 	The document changed while you were choosing a file, so nothing was changed.	Bir dosya seçerken belge değişti, bu yüzden hiçbir şey değiştirilmedi.
@@ -2345,8 +2345,8 @@ animation effects	Off	Kapalı
 	Greyscale	Gri tonlamalı
 	Black and white	Siyah beyaz
 	This printer's driver doesn't take two-sided settings from other programs, so its own setting applies. Change it in Properties…	Bu yazıcının sürücüsü diğer programlardan gelen çift taraflı yazdırma ayarlarını kabul etmez, bu yüzden kendi ayarı geçerlidir. Değiştirmek için: Özellikler…
-	This field's font can't draw “{c}” ({code}), so Folioscope shows ? in its place. The value is saved, and other PDF viewers redraw the field from it.	Bu alanın yazı tipi “{c}” ({code}) karakterini çizemiyor, bu yüzden Folioscope yerine ? gösteriyor. Değer kaydedilir ve diğer PDF görüntüleyiciler alanı ondan yeniden çizer.
-	The fonts Folioscope writes with can't draw “{c}” ({code}), so it shows as ? in every PDF viewer. The text is saved.	Folioscope'ın yazdığı yazı tipleri “{c}” ({code}) karakterini çizemiyor, bu yüzden her PDF görüntüleyicide ? olarak görünür. Metin kaydedilir.
+	This field's font can't draw “{c}” ({code}), so Leafcog shows ? in its place. The value is saved, and other PDF viewers redraw the field from it.	Bu alanın yazı tipi “{c}” ({code}) karakterini çizemiyor, bu yüzden Leafcog yerine ? gösteriyor. Değer kaydedilir ve diğer PDF görüntüleyiciler alanı ondan yeniden çizer.
+	The fonts Leafcog writes with can't draw “{c}” ({code}), so it shows as ? in every PDF viewer. The text is saved.	Leafcog'ın yazdığı yazı tipleri “{c}” ({code}) karakterini çizemiyor, bu yüzden her PDF görüntüleyicide ? olarak görünür. Metin kaydedilir.
 	Browser's print dialog	Tarayıcının yazdırma penceresi
 	Copies, two-sided printing and colour are chosen in the browser's print dialog.	Kopya sayısı, çift taraflı yazdırma ve renk tarayıcının yazdırma penceresinde seçilir.
 	Preparing {n} sheets for printing…	Yazdırma için {n} sayfa hazırlanıyor…
@@ -2383,7 +2383,7 @@ animation effects	Off	Kapalı
 @plural	{fields} is missing from the order saved in the PDF, so other PDF viewers may not calculate it.|{fields} are missing from the order saved in the PDF, so other PDF viewers may not calculate them.	{fields}, PDF'te kayıtlı sırada yok; bu yüzden diğer PDF görüntüleyicileri hesaplamayabilir.
 @plural	{n} field name collides with earlier files and will be renamed: {list}|{n} field names collide with earlier files and will be renamed: {list}	{n} alan adı önceki dosyalarla çakışıyor ve yeniden adlandırılacak: {list}
 	Scan	Tara
-	Sign a sheet of white paper and take a photo of it in bright, even light (use the flash). Choose the photo or drop it here: Folioscope finds the signature and removes the paper.	Beyaz bir kâğıda imzanızı atın ve parlak, eşit ışıkta fotoğrafını çekin (flaş kullanın). Fotoğrafı seçin veya buraya bırakın: Folioscope imzayı bulur ve kâğıdı kaldırır.
+	Sign a sheet of white paper and take a photo of it in bright, even light (use the flash). Choose the photo or drop it here: Leafcog finds the signature and removes the paper.	Beyaz bir kâğıda imzanızı atın ve parlak, eşit ışıkta fotoğrafını çekin (flaş kullanın). Fotoğrafı seçin veya buraya bırakın: Leafcog imzayı bulur ve kâğıdı kaldırır.
 	Choose photo…	Fotoğraf seç…
 	No photo chosen	Fotoğraf seçilmedi
 	Photo	Fotoğraf

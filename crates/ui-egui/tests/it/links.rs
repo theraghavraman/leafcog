@@ -29,7 +29,7 @@ fn github_button_in_the_top_bar_opens_the_repository() {
 #[test]
 fn home_screen_links() {
     for (label, url) in [
-        ("Folioscope releases", "https://github.com/theraghavraman/folioscope/releases"),
+        ("Leafcog releases", "https://github.com/theraghavraman/leafcog/releases"),
         ("Source code (PDFKraft, upstream)", links::GITHUB),
         ("PDFKraft issues (upstream)", "https://github.com/kompheak7711/PDFKraft/issues"),
         ("PDFKraft releases (upstream)", "https://github.com/kompheak7711/PDFKraft/releases"),
@@ -64,7 +64,7 @@ fn about_dialog_shows_the_mark_and_links() {
         app.open_bytes("one.pdf", None, pdf.to_vec()).unwrap();
         app.dialog = Some(Dialog::About);
     });
-    assert!(h.query_all_by_label("Folioscope").count() >= 1, "the mark (alt text)");
+    assert!(h.query_all_by_label("Leafcog").count() >= 1, "the mark (alt text)");
     assert!(h.query_all_by_label("ArtCraft").count() == 0, "no upstream trademark in the fork");
     h.get_by_label("Based on PdfCraft").click();
     h.run_steps(2);

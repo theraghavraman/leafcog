@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/app-icon/folioscope.svg" width="128" height="128" alt="Folioscope icon: a folded page framed by amber viewfinder brackets on a teal tile">
+  <img src="assets/app-icon/leafcog.svg" width="128" height="128" alt="Leafcog icon: a leaf-shaped page with a centre vein and text lines, framed by gold crop marks on a forest-green tile">
 </p>
 
-<h1 align="center">Folioscope</h1>
+<h1 align="center">Leafcog</h1>
 
 <p align="center">
   <b>A PDF workbench with Capture and Export.</b><br>
@@ -10,15 +10,15 @@
   capture of the page you are viewing, a region of it, a range of pages, or a live web page.
 </p>
 
-Folioscope is a modified version of [PDFKraft](https://github.com/kompheak7711/PDFKraft) (commit
+Leafcog is a modified version of [PDFKraft](https://github.com/kompheak7711/PDFKraft) (commit
 `66106b80048e5837304c36ba18550969163c8984`), itself a fork of
 [PdfCraft](https://github.com/storytold/pdfcraft). It is MIT OR Apache-2.0 like them; their
 notices, font licences and asset attribution are kept (`NOTICE`, `ATTRIBUTION.md`,
 `ATTRIBUTION.toml`, `assets/fonts/`). The crate and package names (`pdfkraft-*`) are upstream's
 and are kept so upstream changes still merge; the app, its window, its bundle, its app id
-(`io.folioscope.Folioscope`) and its icon are Folioscope's.
+(`io.leafcog.Leafcog`) and its icon are Leafcog's.
 
-## What Folioscope adds
+## What Leafcog adds
 
 ### Capture and Export (File ▸ Capture and Export…, ⇧⌘E / Ctrl+Shift+E)
 
@@ -40,26 +40,26 @@ and are kept so upstream changes still merge; the app, its window, its bundle, i
 
 Inserts captured images (PNG, JPEG, WebP, TIFF) after the current page as image-based pages sized
 from their resolution, pixels embedded losslessly; undoable. It opens in
-`Downloads/Folioscope Captures`, where the browser extension hands captures over. Tool:
+`Downloads/Leafcog Captures`, where the browser extension hands captures over. Tool:
 `page_import_capture`. `image_export` converts a capture to any format, labelling enlargements as
 upscaled.
 
-### Folioscope Capture (browser extension)
+### Leafcog Capture (browser extension)
 
-`extension/folioscope-capture/`: capture the visible area, a region or the full scrollable page of
+`extension/leafcog-capture/`: capture the visible area, a region or the full scrollable page of
 the tab you are viewing, preview it with its real pixel dimensions, and save it locally, or send it
 to the workbench. See [extension/README.md](extension/README.md).
 
 ## Download
 
 Prebuilt, unsigned builds for macOS (universal), Windows (x64, arm64), Linux (x86_64, aarch64),
-the web (wasm) and the Folioscope Capture extension are on the
-[Releases page](https://github.com/theraghavraman/folioscope/releases). Every `vX.Y.Z` tag is
+the web (wasm) and the Leafcog Capture extension are on the
+[Releases page](https://github.com/theraghavraman/leafcog/releases). Every `vX.Y.Z` tag is
 built by the **Build apps** workflow (`.github/workflows/build.yml`), which can also be run by hand
 from the Actions tab.
 
-Folioscope has no update check. To update, install the latest build from the Releases page
-(Help ▸ Folioscope releases in the app).
+Leafcog has no update check. To update, install the latest build from the Releases page
+(Help ▸ Leafcog releases in the app).
 
 ## Build
 
@@ -70,10 +70,10 @@ cargo build --release -p pdfkraft -p pdfkraft-cli     # the app (binary: pdfkraf
 cargo run --release -p pdfkraft -- some.pdf           # run it
 ```
 
-**macOS (Folioscope.app):** with the Xcode Command Line Tools and Rust installed,
+**macOS (Leafcog.app):** with the Xcode Command Line Tools and Rust installed,
 
 ```sh
-packaging/macos/build-folioscope-local.sh             # this Mac's architecture → Folioscope.app + .dmg
+packaging/macos/build-leafcog-local.sh             # this Mac's architecture → Leafcog.app + .dmg
 packaging/macos/package.sh --arch universal           # both architectures (what the workflow runs)
 ```
 
@@ -81,7 +81,7 @@ The upstream build paths are kept: `.github/workflows/build.yml` ("Build apps", 
 Actions tab of your own copy) builds the macOS universal `.dmg`, Windows `.msi`/`.zip` and Linux
 AppImage/`.deb`/`.rpm`; `packaging/<os>/package.*` are the scripts it runs; the web build is
 `trunk build --release` in `apps/pdfkraft-web`. Which of these were actually built and tested for
-this release is in `docs/folioscope/TEST_REPORT.md`.
+this release is in `docs/leafcog/TEST_REPORT.md`.
 
 Tests for the additions: `cargo test --release -p pdfkraft-engine capture`,
 `node --test extension/tests/extension.test.mjs`.
@@ -91,7 +91,7 @@ Tests for the additions: `cargo test --release -p pdfkraft-engine capture`,
 # Upstream: PDFKraft
 
 The rest of this file is PDFKraft's README, unchanged except for its header image, which showed the
-PDFKraft mark that Folioscope does not ship.
+PDFKraft mark that Leafcog does not ship.
 
 <h1 align="center">PDFKraft</h1>
 

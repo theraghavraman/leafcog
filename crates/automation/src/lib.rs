@@ -3425,7 +3425,7 @@ mod tests {
     /// root only (security audit, Dec 2026).
     #[test]
     fn page_capture_writes_every_page_inside_the_root() {
-        let dir = std::env::temp_dir().join(format!("folioscope-capture-tool-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("leafcog-capture-tool-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("three.pdf"), numbered_pages(3)).unwrap();

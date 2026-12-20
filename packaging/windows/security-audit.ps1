@@ -13,7 +13,7 @@
   condition branch that fired.
 
 .EXAMPLE
-  pwsh packaging/windows/security-audit.ps1 -Path dist\release\folioscope-0.5.0-windows-x64-portable\pdfkraft.exe
+  pwsh packaging/windows/security-audit.ps1 -Path dist\release\leafcog-0.5.0-windows-x64-portable\pdfkraft.exe
 
 .EXAMPLE
   pwsh packaging/windows/security-audit.ps1 -Path .\pdfkraft.exe, .\pdfkraft-cli.exe -YaraExe C:\tools\yara64.exe -YaraRule C:\rules\CobaltStrikeBeacon.yar
