@@ -288,9 +288,9 @@ pub(crate) fn body(ui: &mut egui::Ui, app: &mut PDFKraftApp, t: &Tokens) -> (boo
                         }
                     });
                 }
-                ui.checkbox(&mut d.annotations, tl!("Include comments and markup"));
+                ui.add(widgets::checkbox(&mut d.annotations, tl!("Include comments and markup")));
                 if d.format().keeps_alpha() {
-                    ui.checkbox(&mut d.transparent, tl!("Transparent background"));
+                    ui.add(widgets::checkbox(&mut d.transparent, tl!("Transparent background")));
                 }
             });
             ui.add_space(8.0);
