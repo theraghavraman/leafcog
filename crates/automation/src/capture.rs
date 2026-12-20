@@ -1,4 +1,4 @@
-//! Capture and Export tools (Folioscope): `page_capture`, `image_export` and `page_import_capture`.
+//! Capture and Export tools (Leafcog): `page_capture`, `image_export` and `page_import_capture`.
 
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;

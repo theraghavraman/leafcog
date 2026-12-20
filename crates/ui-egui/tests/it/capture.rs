@@ -7,7 +7,7 @@ use pdfkraft_ui_egui::PDFKraftApp;
 fn the_control_channel_cannot_choose_capture_files() {
     let mut app = PDFKraftApp::new();
     for key in ["capture_out", "capture_inline", "import_capture"] {
-        assert!(app.set_option(key, "/tmp/folioscope-should-not-be-touched").is_err(), "{key} is refused");
+        assert!(app.set_option(key, "/tmp/leafcog-should-not-be-touched").is_err(), "{key} is refused");
     }
     assert!(app.capture_out_override.is_none());
     assert!(!app.capture_inline);

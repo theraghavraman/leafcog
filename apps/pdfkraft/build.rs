@@ -11,20 +11,20 @@ mod windows_manifest;
 
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
-    println!("cargo:rerun-if-changed=../../assets/app-icon/folioscope.ico");
-    println!("cargo:rerun-if-changed=../../assets/app-icon/folioscope-document.ico");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/leafcog.ico");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/leafcog-document.ico");
     println!("cargo:rerun-if-changed=src/windows_manifest.rs");
     println!("cargo:rerun-if-env-changed=PDFKRAFT_REQUIRE_WINRES");
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
         return;
     }
     let mut res = winresource::WindowsResource::new();
-    res.set_icon("../../assets/app-icon/folioscope.ico")
-        .set_icon_with_id("../../assets/app-icon/folioscope-document.ico", "2")
+    res.set_icon("../../assets/app-icon/leafcog.ico")
+        .set_icon_with_id("../../assets/app-icon/leafcog-document.ico", "2")
         .set_manifest(windows_manifest::WINDOWS_MANIFEST)
-        .set("ProductName", "Folioscope")
-        .set("FileDescription", "Folioscope PDF workbench")
-        .set("LegalCopyright", "Copyright (c) the Folioscope contributors. MIT OR Apache-2.0.")
+        .set("ProductName", "Leafcog")
+        .set("FileDescription", "Leafcog PDF workbench")
+        .set("LegalCopyright", "Copyright (c) the Leafcog contributors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "pdfkraft.exe")
         .set("InternalName", "pdfkraft");
     if let Err(e) = res.compile() {

@@ -1,9 +1,9 @@
-Folioscope PDF document icon (folioscope-document.ico).
+Leafcog PDF document icon (leafcog-document.ico).
 SPDX-License-Identifier: MIT OR Apache-2.0
 
-The document icon is the Folioscope mark (folioscope.svg): original geometric artwork made for
-Folioscope, with no third-party material. Licensed under either of the Apache License, Version 2.0
-or the MIT license, at your option (see LICENSE-folioscope.txt).
+The document icon is the Leafcog mark (leafcog.svg): original geometric artwork made for
+Leafcog, with no third-party material. Licensed under either of the Apache License, Version 2.0
+or the MIT license, at your option (see LICENSE-leafcog.txt).
 
 (Upstream PDFKraft's document icon, adapted from Lucide file-text under the ISC licence, is not
-part of Folioscope.)
+part of Leafcog.)

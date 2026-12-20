@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Build and package PDFKraft for Linux (<arch> is x86_64 or aarch64, or riscv64 when cross-compiling):
 #
-#   $DIST/folioscope-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
-#   $DIST/folioscope-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
-#   $DIST/folioscope-<version>-linux-<arch>.deb       Debian, Ubuntu, Mint, Pop!_OS, ...
-#   $DIST/folioscope-<version>-linux-<arch>.rpm       Fedora, openSUSE, RHEL, ...
-#   $DIST/folioscope-<version>-linux-<arch>.tar.gz    plain FHS-style tree (bin/, share/)
-#   $DIST/folioscope-cli-<version>-linux-<arch>.tar.gz  the headless CLI alone (servers, CI, agents)
+#   $DIST/leafcog-<version>-linux-<arch>.AppImage  any distro with glibc >= the build host's
+#   $DIST/leafcog-<version>-linux-<arch>.AppImage.zsync  delta updates (needs zsyncmake)
+#   $DIST/leafcog-<version>-linux-<arch>.deb       Debian, Ubuntu, Mint, Pop!_OS, ...
+#   $DIST/leafcog-<version>-linux-<arch>.rpm       Fedora, openSUSE, RHEL, ...
+#   $DIST/leafcog-<version>-linux-<arch>.tar.gz    plain FHS-style tree (bin/, share/)
+#   $DIST/leafcog-cli-<version>-linux-<arch>.tar.gz  the headless CLI alone (servers, CI, agents)
 #
 # A local or patched build: set PDFKRAFT_BUILD_LABEL (e.g. `titlebar`). `--version` and About then
 # show `0.7.1 (titlebar)`, file names carry `-titlebar`, and the .rpm/.deb release becomes
@@ -26,7 +26,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 HERE="$ROOT/packaging/linux"
-APP_ID=io.folioscope.Folioscope
+APP_ID=io.leafcog.Leafcog
 
 SKIP_BUILD=0
 FORMATS="appimage deb rpm tar cli"
@@ -48,7 +48,7 @@ case "$ARCH" in
 esac
 export PDFKRAFT_MAINTAINER="${PDFKRAFT_MAINTAINER:-PDFKraft maintainers <kompheak7711@users.noreply.github.com>}"
 LABEL_SUFFIX="${PDFKRAFT_BUILD_LABEL:+-$PDFKRAFT_BUILD_LABEL}"
-BASENAME="folioscope-$VERSION$LABEL_SUFFIX-linux-$ARCH"
+BASENAME="leafcog-$VERSION$LABEL_SUFFIX-linux-$ARCH"
 
 echo "==> PDFKraft $VERSION$LABEL_SUFFIX for Linux $ARCH ($FORMATS)"
 
@@ -110,7 +110,7 @@ fi
 # The stripped pdfkraft-cli (and its opt-in MCP server) with the licences, for machines that never
 # open a window. Like the other formats it needs glibc >= the build host's.
 if has cli; then
-  CLI_NAME="folioscope-cli-$VERSION$LABEL_SUFFIX-linux-$ARCH"
+  CLI_NAME="leafcog-cli-$VERSION$LABEL_SUFFIX-linux-$ARCH"
   CLI_DIR="$WORK/cli/$CLI_NAME"
   mkdir -p "$CLI_DIR"
   cp "$STAGE/usr/bin/pdfkraft-cli" "$CLI_DIR/"
@@ -197,7 +197,7 @@ if has appimage; then
   # each AppImage on GitHub Releases. `latest` is the newest published release that is not a
   # pre-release. A fork's builds point at its own releases through GITHUB_REPOSITORY.
   REPO="${GITHUB_REPOSITORY:-kompheak7711/PDFKraft}"
-  UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|folioscope-*-linux-$ARCH.AppImage.zsync"
+  UPDATE_INFO="gh-releases-zsync|${REPO%%/*}|${REPO#*/}|latest|leafcog-*-linux-$ARCH.AppImage.zsync"
   # Extract-and-run: works without FUSE (containers, CI). The output embeds the static runtime,
   # so users don't need libfuse2 either. With zsyncmake on the host (CI installs the zsync
   # package) appimagetool also writes the .zsync, into its working directory, hence the cd.

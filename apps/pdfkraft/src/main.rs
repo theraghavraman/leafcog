@@ -46,14 +46,14 @@ mod text_scale;
 mod windows_manifest;
 
 /// Freedesktop app id: the `.desktop` file name and the hicolor icon name.
-const APP_ID: &str = "io.folioscope.Folioscope";
+const APP_ID: &str = "io.leafcog.Leafcog";
 
 /// The app icon (assets/app-icon/README.md). macOS gets the version on Apple's icon grid, with a
 /// transparent margin; Windows and Linux get the full-bleed tile.
 #[cfg(target_os = "macos")]
-const APP_ICON_PNG: &[u8] = include_bytes!("../../../assets/app-icon/folioscope-1024.png");
+const APP_ICON_PNG: &[u8] = include_bytes!("../../../assets/app-icon/leafcog-1024.png");
 #[cfg(not(target_os = "macos"))]
-const APP_ICON_PNG: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/io.folioscope.Folioscope.png");
+const APP_ICON_PNG: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/io.leafcog.Leafcog.png");
 
 /// What `-h` / `--help` prints (#4076): a hint, not the full option list (that is this file's
 /// doc comment and the README). Scripts want `pdfkraft-cli`, which never opens a window.
@@ -88,7 +88,7 @@ const LEGACY_STORAGE_KEY: &str = "printcraft";
 /// it is `PDFKraftData` beside the executable (#157). XDG desktops use the configuration base;
 /// other platforms retain eframe's PDFKraft folder. Logs and recovery stay in the data folder.
 fn settings_dir() -> Option<std::path::PathBuf> {
-    let legacy = eframe::storage_dir("Folioscope");
+    let legacy = eframe::storage_dir("Leafcog");
     match settings::directory(
         cfg!(all(unix, not(target_os = "macos"))),
         pdfkraft_ui_egui::portable::data_dir(),
@@ -104,19 +104,28 @@ fn settings_dir() -> Option<std::path::PathBuf> {
     }
 }
 
-/// Move the settings and crash-recovery folders of the app's former name, PrintCraft, to the new
-/// name once, so an upgrade keeps recent files, preferences and unsaved work. Best effort: a
-/// folder is left alone when the new one already exists or the move fails. A portable copy leaves
-/// the per-user folders alone.
+/// Move the settings, log and crash-recovery folders of the app's former name, Folioscope
+/// (0.14.0 to 0.14.2), to Leafcog's once, so an upgrade keeps recent files, preferences and unsaved
+/// work. Best effort: a folder is left alone when the new one already exists or the move fails. A
+/// portable copy leaves the per-user folders alone. Upstream's former name, PrintCraft, is never
+/// taken over.
 fn migrate_legacy_folders() {
     if pdfkraft_ui_egui::portable::data_dir().is_some() {
         return;
     }
-    let mut moves = vec![(eframe::storage_dir("PrintCraft"), eframe::storage_dir("Folioscope"))];
+    let mut moves = vec![(eframe::storage_dir("Folioscope"), eframe::storage_dir("Leafcog"))];
     // Recovery lives in the settings folder except on Windows, where it is under %LOCALAPPDATA%.
     if cfg!(windows) {
         let local = std::env::var_os("LOCALAPPDATA").filter(|v| !v.is_empty()).map(std::path::PathBuf::from);
-        moves.push((local.as_ref().map(|d| d.join("PrintCraft")), local.map(|d| d.join("Folioscope"))));
+        moves.push((local.as_ref().map(|d| d.join("Folioscope")), local.map(|d| d.join("Leafcog"))));
+    }
+    // XDG desktops keep preferences under the configuration base (`settings::directory`).
+    if cfg!(all(unix, not(target_os = "macos"))) {
+        let config = std::env::var_os("XDG_CONFIG_HOME")
+            .map(std::path::PathBuf::from)
+            .filter(|p| p.is_absolute())
+            .or_else(|| std::env::home_dir().filter(|p| p.is_absolute()).map(|p| p.join(".config")));
+        moves.push((config.as_ref().map(|c| c.join("folioscope")), config.map(|c| c.join("leafcog"))));
     }
     for (old, new) in moves {
         let (Some(old), Some(new)) = (old, new) else { continue };
@@ -135,7 +144,7 @@ fn migrate_legacy_folders() {
 
 /// Desktop launchers (GNOME Files, KDE Dolphin…) only recognise an app as the default handler for a
 /// mime type if its `Exec` takes URIs (`%u`/`%U`), not just paths (`%F`); the packaged `.desktop`
-/// file uses `%U` accordingly (packaging/linux/io.folioscope.Folioscope.desktop). Decode a local
+/// file uses `%U` accordingly (packaging/linux/io.leafcog.Leafcog.desktop). Decode a local
 /// `file://` argument (`file:///path` or `file://localhost/path`) to a plain path here so the rest
 /// of the app, which only ever opens paths, is unaffected. Other schemes (`http://`, `mailto:`…),
 /// URIs naming another host, and plain paths pass through untouched.
@@ -238,16 +247,16 @@ fn main() -> eframe::Result {
     let integrated = cfg!(target_os = "macos");
     // GNOME on Wayland leaves the window frame to the app (src/decorations.rs).
     let window_controls = if cfg!(any(target_os = "macos", target_os = "windows")) { None } else { decorations::app_drawn() };
-    // Folioscope keeps its own folders: it never takes over PrintCraft's (upstream's former name).
-    let _ = migrate_legacy_folders;
+    // Folioscope's folders become Leafcog's; PrintCraft's (upstream's former name) are left alone.
+    migrate_legacy_folders();
     // The log file stays in the data folder; opened after the arguments (so `--version` leaves
-    // no file behind) and after the PrintCraft migration (which a fresh folder would block).
+    // no file behind) and after the Folioscope migration (which a fresh folder would block).
     // Records logged until now are written to it first.
     if let (Some(logger), Some(dir)) =
-        (logger, pdfkraft_ui_egui::portable::data_dir().map(std::path::Path::to_path_buf).or_else(|| eframe::storage_dir("Folioscope")))
+        (logger, pdfkraft_ui_egui::portable::data_dir().map(std::path::Path::to_path_buf).or_else(|| eframe::storage_dir("Leafcog")))
     {
         match logger.attach_dir(&dir.join("logs")) {
-            Ok(path) => log::info!("Folioscope {}, log file {}", pdfkraft_engine::build_info::version(), path.display()),
+            Ok(path) => log::info!("Leafcog {}, log file {}", pdfkraft_engine::build_info::version(), path.display()),
             // Standard error only by now (`attach_dir` gave up on the file); unlike `eprintln!`, never panics.
             Err(e) => log::warn!("no log file: {e}"),
         }
@@ -275,7 +284,7 @@ fn main() -> eframe::Result {
     let started = Rc::new(Cell::new(false));
     let first = if choice == RendererChoice::Gl { eframe::Renderer::Glow } else { eframe::Renderer::Wgpu };
     let result = eframe::run_native(
-        "Folioscope",
+        "Leafcog",
         native_options(launch.integrated, launch.window_controls.is_some(), first),
         app_creator(
             launch.clone(),
@@ -293,7 +302,7 @@ fn main() -> eframe::Result {
             // usually still works there, so that's better than quitting.
             log::error!("the GPU renderer (wgpu) didn't start: {e}. Starting with OpenGL instead; set PDFKRAFT_RENDERER=gl to skip wgpu.");
             eframe::run_native(
-                "Folioscope",
+                "Leafcog",
                 native_options(launch.integrated, launch.window_controls.is_some(), eframe::Renderer::Glow),
                 app_creator(
                     launch,
@@ -336,11 +345,11 @@ fn retry_with_gl(choice: RendererChoice, app_started: bool) -> bool {
 /// The window and renderer settings for one run.
 fn native_options(integrated: bool, app_frame: bool, renderer: eframe::Renderer) -> eframe::NativeOptions {
     let mut viewport = egui::ViewportBuilder::default()
-        .with_title("Folioscope")
+        .with_title("Leafcog")
         .with_inner_size([1440.0, 920.0])
         .with_min_inner_size([820.0, 520.0])
         .with_drag_and_drop(true)
-        // Wayland app id: matches packaging/linux/io.folioscope.Folioscope.desktop.
+        // Wayland app id: matches packaging/linux/io.leafcog.Leafcog.desktop.
         .with_app_id(APP_ID);
     // Dock, taskbar, Alt-Tab and launcher icon when running unbundled.
     match eframe::icon_data::from_png_bytes(APP_ICON_PNG) {
@@ -426,7 +435,7 @@ fn app_creator<'a>(
             app.os_events = Some(apple_events.connect(&cc.egui_ctx));
             // winit's Quit (⌘Q) ends the process without asking about unsaved changes (#1136). This
             // menu's Quit closes the window instead, so `guard_quit` asks, as for the close button.
-            if let Err(e) = craft_quit::install_app_menu(&cc.egui_ctx, "Folioscope") {
+            if let Err(e) = craft_quit::install_app_menu(&cc.egui_ctx, "Leafcog") {
                 log::warn!("couldn't install the app menu, so ⌘Q quits without asking to save: {e}");
             }
         }
@@ -488,7 +497,7 @@ fn app_creator<'a>(
 /// `unsafe` calls.
 fn notify_software_renderer(app: &mut PDFKraftApp, device_type: eframe::wgpu::DeviceType) {
     if device_type == eframe::wgpu::DeviceType::Cpu {
-        app.notify_tr("Folioscope is drawing without a graphics processor, so it may be slow. Updating the graphics driver may help.");
+        app.notify_tr("Leafcog is drawing without a graphics processor, so it may be slow. Updating the graphics driver may help.");
     }
 }
 
@@ -1471,7 +1480,7 @@ mod tests {
     /// so it has to be the class the window carries: the app id, on Wayland and X11 alike.
     #[test]
     fn the_desktop_entry_names_the_window_class() {
-        let entry = include_str!("../../../packaging/linux/io.folioscope.Folioscope.desktop");
+        let entry = include_str!("../../../packaging/linux/io.leafcog.Leafcog.desktop");
         let class = entry.lines().find_map(|line| line.strip_prefix("StartupWMClass="));
         assert_eq!(class, Some(super::APP_ID));
     }

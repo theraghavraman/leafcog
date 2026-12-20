@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Leafcog
+GenericName=PDF Editor
+Comment=Read, organize and edit PDFs, and capture pages in high quality
+Exec=pdfkraft %U
+TryExec=pdfkraft
+Icon=io.leafcog.Leafcog
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.leafcog.Leafcog
+Categories=Office;Viewer;
+Keywords=pdf;viewer;editor;annotate;sign;forms;merge;split;
+MimeType=application/pdf;

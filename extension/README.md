@@ -1,6 +1,6 @@
-# Folioscope Capture (browser extension)
+# Leafcog Capture (browser extension)
 
-A small Chrome-compatible (Manifest V3) companion to the Folioscope PDF workbench. Click its button
+A small Chrome-compatible (Manifest V3) companion to the Leafcog PDF workbench. Click its button
 to capture the **visible area**, a **selected region** or the **full scrollable page** of the tab you
 are viewing, preview it, and save it on this computer as PNG (default, lossless), JPEG, WebP, TIFF
 (lossless) or an image-based PDF. Or hand it to the workbench as a lossless PNG and import it as a
@@ -11,12 +11,12 @@ captures in its own local storage until you save or discard them (it keeps the n
 
 ## Install (unpacked)
 
-1. Unzip `folioscope-capture-extension.zip` somewhere permanent (Chrome loads it from there).
+1. Unzip `leafcog-capture-extension.zip` somewhere permanent (Chrome loads it from there).
 2. Open `chrome://extensions` (Edge: `edge://extensions`, Brave: `brave://extensions`).
 3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and choose the unzipped `folioscope-capture` folder (the one that holds
+4. Click **Load unpacked** and choose the unzipped `leafcog-capture` folder (the one that holds
    `manifest.json`).
-5. Pin it: puzzle-piece icon ▸ pin **Folioscope Capture**. The shortcut **Alt+Shift+S** opens it.
+5. Pin it: puzzle-piece icon ▸ pin **Leafcog Capture**. The shortcut **Alt+Shift+S** opens it.
 
 ## Use
 
@@ -42,8 +42,8 @@ Image-based PDFs can be one long page or paginated (A4 or Letter). Outputs that 
 
 ### Into the workbench
 
-**Send to Folioscope** saves the capture as a lossless PNG (with its resolution, 96 dpi × the pixel
-density, in the file) plus a small `.json` note, in `Downloads/Folioscope Captures/`. In Folioscope,
+**Send to Leafcog** saves the capture as a lossless PNG (with its resolution, 96 dpi × the pixel
+density, in the file) plus a small `.json` note, in `Downloads/Leafcog Captures/`. In Leafcog,
 choose **Pages ▸ Import capture as page…**: the file dialog opens in that folder, and each capture is
 inserted after the current page as an image-based page sized from its resolution (undoable).
 
@@ -53,7 +53,7 @@ inserted after the current page as an image-based page sized from its resolution
 |---|---|
 | `activeTab` | Temporary access to the tab you clicked the button on, only then; no access to any other site. |
 | `scripting` | Runs the capture helper (`agent.js`) in that tab: measure, scroll, hide fixed headers, region picker, restore. |
-| `downloads` | Saves the file you choose (and the Send to Folioscope handoff) to your Downloads. |
+| `downloads` | Saves the file you choose (and the Send to Leafcog handoff) to your Downloads. |
 
 Chrome does not let any extension capture its own pages (`chrome://…`, the Web Store, other
 extensions' pages); the popup says so if you try.

@@ -1,22 +1,22 @@
-Folioscope
-Copyright (c) 2026 the Folioscope contributors.
+Leafcog
+Copyright (c) 2026 the Leafcog contributors.
 Licensed under the MIT License or the Apache License, Version 2.0, at your option
 (LICENSE-MIT, LICENSE-APACHE).
 
-Folioscope is a modified version of PDFKraft (https://github.com/kompheak7711/PDFKraft, commit
-66106b80048e5837304c36ba18550969163c8984), which is itself a fork of PdfCraft. Folioscope adds
+Leafcog is a modified version of PDFKraft (https://github.com/kompheak7711/PDFKraft, commit
+66106b80048e5837304c36ba18550969163c8984), which is itself a fork of PdfCraft. Leafcog adds
 Capture and Export (crates/engine/src/capture.rs, crates/automation/src/capture.rs,
-crates/ui-egui/src/capture_ui.rs) and the Folioscope Capture browser extension (extension/), and
+crates/ui-egui/src/capture_ui.rs) and the Leafcog Capture browser extension (extension/), and
 replaces PDFKraft's name, app id and icon with its own. Everything else is PDFKraft's and
-PdfCraft's work; their notices follow unchanged except where they described the icons Folioscope
+PdfCraft's work; their notices follow unchanged except where they described the icons Leafcog
 replaced.
 
-Folioscope additions with their own licences:
+Leafcog additions with their own licences:
 - libwebp (lossy WebP export, compiled from source through the webp / libwebp-sys crates) —
   Copyright (c) 2010, Google Inc. — BSD-3-Clause.
 - image-webp (lossless WebP export and WebP import, via crates.io) — MIT OR Apache-2.0.
-- Folioscope app and extension icons (assets/app-icon/folioscope*, extension/folioscope-capture/
-  icons/) — contributor-original, MIT OR Apache-2.0. See assets/app-icon/LICENSE-folioscope.txt.
+- Leafcog app and extension icons (assets/app-icon/leafcog*, extension/leafcog-capture/
+  icons/) — contributor-original, MIT OR Apache-2.0. See assets/app-icon/LICENSE-leafcog.txt.
 
 ----------------------------------------------------------------------------------------------------
 
@@ -36,7 +36,7 @@ This product bundles third-party material under its own licenses, listed below. 
 list (author, source, license) is in ATTRIBUTION.md.
 
 - Lucide icons (assets/icons/*.svg) — ISC License. See assets/icons/LICENSE-lucide.txt.
-  (PDFKraft's Lucide-derived document icon is not part of Folioscope; Folioscope's document icon
+  (PDFKraft's Lucide-derived document icon is not part of Leafcog; Leafcog's document icon
   is its own mark, see assets/app-icon/LICENSE-document.txt.)
 - Inter typeface (assets/fonts/Inter-*.ttf) — SIL Open Font License 1.1. See assets/fonts/OFL-Inter.txt.
 - JetBrains Mono typeface (assets/fonts/JetBrainsMono-*.ttf) — SIL Open Font License 1.1. See assets/fonts/OFL-JetBrainsMono.txt.

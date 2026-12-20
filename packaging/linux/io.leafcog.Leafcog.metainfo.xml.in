@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata (software centres, Flathub). Template: package.sh and the Flatpak
+     manifest substitute @VERSION@ and @DATE@ from Cargo.toml and the build date. -->
+<component type="desktop-application">
+  <id>io.leafcog.Leafcog</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <name>Leafcog</name>
+  <summary>Read, organize, combine, split and secure PDFs</summary>
+  <developer id="io.github.kompheak7711">
+    <name>Leafcog and PDFKraft contributors</name>
+  </developer>
+  <description>
+    <p>
+      Leafcog is a PDF workbench based on PDFKraft (which types Khmer Unicode) with Capture and Export. Read, comment on, fill in
+      and sign PDFs; add Khmer and Latin text with the bundled Noto Khmer fonts; organize, combine
+      and split pages; edit, redact, protect and export documents. Based on PdfCraft.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.leafcog.Leafcog.desktop</launchable>
+  <icon type="stock">io.leafcog.Leafcog</icon>
+  <!-- Only url types known to appstream 0.15 (Ubuntu 22.04, where CI validates): no vcs-browser. -->
+  <url type="homepage">https://github.com/kompheak7711/PDFKraft</url>
+  <url type="bugtracker">https://github.com/kompheak7711/PDFKraft/issues</url>
+  <url type="help">https://github.com/kompheak7711/PDFKraft</url>
+  <url type="contact">https://github.com/kompheak7711/PDFKraft/issues</url>
+  <categories>
+    <category>Office</category>
+    <category>Viewer</category>
+  </categories>
+  <keywords>
+    <keyword>pdf</keyword>
+    <keyword>viewer</keyword>
+    <keyword>annotate</keyword>
+    <keyword>forms</keyword>
+  </keywords>
+  <branding>
+    <color type="primary" scheme_preference="light">#9fd0ff</color>
+    <color type="primary" scheme_preference="dark">#1f64ba</color>
+  </branding>
+  <requires>
+    <display_length compare="ge">760</display_length>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>tablet</control>
+  </supports>
+  <provides>
+    <binary>pdfkraft</binary>
+    <mediatype>application/pdf</mediatype>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

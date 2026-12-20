@@ -1,7 +1,7 @@
 # Hosting PDFKraft for the web
 
-`folioscope-web-<version>.zip` (from the GitHub release, or `packaging/web/package.sh`) holds a
-static site in `folioscope-web-<version>/`:
+`leafcog-web-<version>.zip` (from the GitHub release, or `packaging/web/package.sh`) holds a
+static site in `leafcog-web-<version>/`:
 
 | File | What it is |
 |---|---|

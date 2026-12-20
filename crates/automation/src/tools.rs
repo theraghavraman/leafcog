@@ -1050,7 +1050,7 @@ pub fn tools() -> Vec<ToolDef> {
                 }),
                 &["doc"],
             )),
-        t("image_export", "Convert a captured image", "Convert a captured image (PNG, JPEG, WebP or TIFF, such as a web page capture from the Folioscope Capture extension) to PNG, JPEG, WebP, TIFF or an image-based PDF. The decoded pixels are the master: by default they are written one for one; `scale`, `width` or `height` resample them, and an output larger than the master is reported as upscaled (`scaling`). `dpi` overrides the file's own resolution. Image-based PDFs are marked as such and can be one long page or paginated (`layout`, `paper`).")
+        t("image_export", "Convert a captured image", "Convert a captured image (PNG, JPEG, WebP or TIFF, such as a web page capture from the Leafcog Capture extension) to PNG, JPEG, WebP, TIFF or an image-based PDF. The decoded pixels are the master: by default they are written one for one; `scale`, `width` or `height` resample them, and an output larger than the master is reported as upscaled (`scaling`). `dpi` overrides the file's own resolution. Image-based PDFs are marked as such and can be one long page or paginated (`layout`, `paper`).")
             .with(schema(
                 json!({
                     "path": { "type": "string" },
@@ -1067,7 +1067,7 @@ pub fn tools() -> Vec<ToolDef> {
                 }),
                 &["path", "out"],
             )),
-        t("page_import_capture", "Import a capture as a page", "Insert a captured image (PNG, JPEG, WebP or TIFF, such as a web page capture handed over by the Folioscope Capture extension) as a new image-based page at `at` (1-based position; default after the last page). Its pixels are embedded losslessly and the page is sized from the image's resolution (a PNG's pHYs, or `dpi`, else 96). Undoable.")
+        t("page_import_capture", "Import a capture as a page", "Insert a captured image (PNG, JPEG, WebP or TIFF, such as a web page capture handed over by the Leafcog Capture extension) as a new image-based page at `at` (1-based position; default after the last page). Its pixels are embedded losslessly and the page is sized from the image's resolution (a PNG's pHYs, or `dpi`, else 96). Undoable.")
             .cmd("page.import_capture")
             .with(schema(
                 json!({ "doc": doc(), "path": { "type": "string" }, "at": { "type": "integer", "minimum": 1 }, "dpi": { "type": "number", "exclusiveMinimum": 0 } }),

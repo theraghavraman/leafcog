@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Leafcog icon: a leaf-shaped page with a centre vein and text lines, framed by gold crop marks on a forest-green tile">
+  <rect width="512" height="512" rx="112" fill="#1F4D3A"/>
+  <path d="M136 400C136 220 220 120 392 104C392 300 300 400 136 400Z" fill="#F3F0E6"/>
+  <path d="M136 400L330 172" stroke="#1F4D3A" stroke-width="16" stroke-linecap="round"/>
+  <g stroke="#9BBF8A" stroke-width="12" stroke-linecap="round">
+    <path d="M206 330H252M242 288H288M280 244H316"/>
+  </g>
+  <g fill="none" stroke="#E9C46A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M84 150V96H138M374 424H428V370"/>
+  </g>
+</svg>

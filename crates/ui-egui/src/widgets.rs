@@ -559,9 +559,9 @@ pub fn progress_notice(app: &PDFKraftApp, ctx: &egui::Context) -> bool {
 /// The PDFKraft mark (assets/app-icon/pdfkraft.svg, the app icon's tile), `size` points square.
 pub fn app_mark(ui: &mut egui::Ui, size: f32) -> Response {
     ui.add(
-        egui::Image::from_bytes("bytes://folioscope-mark.svg", include_bytes!("../../../assets/app-icon/folioscope.svg"))
+        egui::Image::from_bytes("bytes://leafcog-mark.svg", include_bytes!("../../../assets/app-icon/leafcog.svg"))
             .fit_to_exact_size(vec2(size, size))
-            .alt_text("Folioscope"),
+            .alt_text("Leafcog"),
     )
 }
 

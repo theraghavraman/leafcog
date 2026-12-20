@@ -1,4 +1,4 @@
-//! File ▸ Capture and Export (Folioscope): capture the current page, a region dragged on the
+//! File ▸ Capture and Export (Leafcog): capture the current page, a region dragged on the
 //! preview, or a range of pages, at 150/300/600 dpi, a custom resolution or custom pixel
 //! dimensions, and save it as PNG, JPEG, WebP, TIFF or PDF.
 //!
@@ -593,7 +593,7 @@ impl PDFKraftApp {
                 if inline {
                     work();
                 } else {
-                    std::thread::Builder::new().name("folioscope-capture".into()).spawn(work).ok();
+                    std::thread::Builder::new().name("leafcog-capture".into()).spawn(work).ok();
                 }
                 app.capture_job = Some(CaptureJob { cancel, progress });
             };
@@ -657,7 +657,7 @@ impl PDFKraftApp {
         }
     }
 
-    /// Pages ▸ Import capture as page: ask for captured images (from the Folioscope Capture
+    /// Pages ▸ Import capture as page: ask for captured images (from the Leafcog Capture
     /// extension's handoff folder when it exists) and insert each after the current page.
     pub(crate) fn import_capture_dialog(&mut self) {
         if self.active.is_none() {
@@ -786,10 +786,10 @@ fn spec_extension(d: &CaptureDraft) -> &'static str {
     d.format().extension()
 }
 
-/// The folder the browser extension hands captures over in: Downloads/Folioscope Captures.
+/// The folder the browser extension hands captures over in: Downloads/Leafcog Captures.
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) fn capture_handoff_dir() -> Option<std::path::PathBuf> {
     let home = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE"))?;
-    let dir = std::path::PathBuf::from(home).join("Downloads").join("Folioscope Captures");
+    let dir = std::path::PathBuf::from(home).join("Downloads").join("Leafcog Captures");
     dir.is_dir().then_some(dir)
 }

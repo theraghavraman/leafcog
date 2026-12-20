@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="660" height="400" viewBox="0 0 660 400">
-<!-- Folioscope DMG window background. background.tiff is drawn from these shapes by folioscope_background.py. -->
+<!-- Leafcog DMG window background. background.tiff is drawn from these shapes by leafcog_background.py. -->
 <defs><clipPath id="panel"><rect width="232" height="400"/></clipPath></defs>
 <rect width="660" height="400" fill="#f3efe6"/>
-<g clip-path="url(#panel)"><rect width="232" height="400" fill="#0b4754"/><image href="../../../assets/app-icon/folioscope.svg" x="-134" y="-40" width="512" height="512"/></g>
+<g clip-path="url(#panel)"><rect width="232" height="400" fill="#0b4754"/><image href="../../../assets/app-icon/leafcog.svg" x="-134" y="-40" width="512" height="512"/></g>
 <line x1="232.5" y1="0" x2="232.5" y2="400" stroke="#162a30" stroke-width="1.2"/>
 <line x1="236.5" y1="0" x2="236.5" y2="400" stroke="#162a30" stroke-width="0.5"/>
 <line x1="267" y1="88.5" x2="624" y2="88.5" stroke="#162a30" stroke-width="0.6"/>

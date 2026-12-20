@@ -1,18 +1,18 @@
 name: Build apps
 
-# Builds Folioscope for every platform with no signing accounts:
+# Builds Leafcog for every platform with no signing accounts:
 #   Linux x86_64 and aarch64 (AppImage, deb, rpm, tar.gz, CLI tarball)
 #   macOS universal (ad-hoc signed .dmg, Apple silicon + Intel)
 #   Windows x64 and arm64 (.msi and portable .zip, unsigned)
 #   Web (wasm static site zip)
-#   Folioscope Capture browser extension (.zip)
+#   Leafcog Capture browser extension (.zip)
 #
 # Push a tag `vX.Y.Z` to publish a GitHub Release with all the files. Run it from the Actions tab
 # for a pre-release named after the run (or with `publish` off, artifacts only).
 #
 # First launch of an unsigned build: macOS Gatekeeper shows "cannot be opened"; click Done, then
 # System Settings ▸ Privacy & Security ▸ Open Anyway (or
-# `xattr -dr com.apple.quarantine /Applications/Folioscope.app`). Windows SmartScreen shows
+# `xattr -dr com.apple.quarantine /Applications/Leafcog.app`). Windows SmartScreen shows
 # "Windows protected your PC"; click More info ▸ Run anyway.
 
 on:
@@ -54,7 +54,7 @@ jobs:
         run: |
           version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml","rb"))["workspace"]["package"]["version"])')
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "Folioscope $version"
+          echo "Leafcog $version"
 
   linux:
     name: Linux ${{ matrix.arch }}
@@ -106,7 +106,7 @@ jobs:
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: folioscope-linux-${{ matrix.arch }}
+          name: leafcog-linux-${{ matrix.arch }}
           path: dist/release/*
           if-no-files-found: error
 
@@ -139,7 +139,7 @@ jobs:
         run: ls -la dist/release
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: folioscope-macos-universal
+          name: leafcog-macos-universal
           path: dist/release/*
           if-no-files-found: error
 
@@ -182,7 +182,7 @@ jobs:
         run: Get-ChildItem dist/release
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: folioscope-windows-${{ matrix.arch }}
+          name: leafcog-windows-${{ matrix.arch }}
           path: dist/release/*
           if-no-files-found: error
 
@@ -217,7 +217,7 @@ jobs:
         run: packaging/web/package.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: folioscope-web
+          name: leafcog-web
           path: dist/release/*
           if-no-files-found: error
 
@@ -237,13 +237,13 @@ jobs:
       - name: Zip the unpacked extension
         run: |
           set -euo pipefail
-          ver=$(python3 -c 'import json; print(json.load(open("extension/folioscope-capture/manifest.json"))["version"])')
+          ver=$(python3 -c 'import json; print(json.load(open("extension/leafcog-capture/manifest.json"))["version"])')
           mkdir -p dist/release
-          (cd extension && zip -qr9 "../dist/release/folioscope-capture-extension-$ver.zip" folioscope-capture)
+          (cd extension && zip -qr9 "../dist/release/leafcog-capture-extension-$ver.zip" leafcog-capture)
           ls -la dist/release
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: folioscope-extension
+          name: leafcog-extension
           path: dist/release/*
           if-no-files-found: error
 
@@ -270,16 +270,16 @@ jobs:
         run: |
           set -euo pipefail
           ls -R files
-          notes="Folioscope ${VERSION} (${SHA:0:12}). Unsigned builds for every platform.
+          notes="Leafcog ${VERSION} (${SHA:0:12}). Unsigned builds for every platform.
 
-          - **macOS** (Apple silicon + Intel): open the .dmg, drag Folioscope to Applications. Ad-hoc signed, not notarized: on first launch click Done on the Gatekeeper message, then System Settings ▸ Privacy & Security ▸ Open Anyway (or run \`xattr -dr com.apple.quarantine /Applications/Folioscope.app\`).
-          - **Windows** (x64 and arm64): the .msi installs Folioscope; the portable .zip runs without installing. SmartScreen: More info ▸ Run anyway.
-          - **Linux** (x86_64 and aarch64): AppImage (chmod +x, then run), .deb, .rpm or the tarball; the command-line tool is in folioscope-cli-*.
-          - **Web**: folioscope-web-*.zip is a static site; see HOSTING.md inside.
-          - **Browser extension**: unzip folioscope-capture-extension-*.zip, open chrome://extensions, turn on Developer mode, Load unpacked, choose the folioscope-capture folder."
+          - **macOS** (Apple silicon + Intel): open the .dmg, drag Leafcog to Applications. Ad-hoc signed, not notarized: on first launch click Done on the Gatekeeper message, then System Settings ▸ Privacy & Security ▸ Open Anyway (or run \`xattr -dr com.apple.quarantine /Applications/Leafcog.app\`).
+          - **Windows** (x64 and arm64): the .msi installs Leafcog; the portable .zip runs without installing. SmartScreen: More info ▸ Run anyway.
+          - **Linux** (x86_64 and aarch64): AppImage (chmod +x, then run), .deb, .rpm or the tarball; the command-line tool is in leafcog-cli-*.
+          - **Web**: leafcog-web-*.zip is a static site; see HOSTING.md inside.
+          - **Browser extension**: unzip leafcog-capture-extension-*.zip, open chrome://extensions, turn on Developer mode, Load unpacked, choose the leafcog-capture folder."
           if [ "$IS_TAG" = "true" ]; then
-            gh release create "$REF_NAME" --verify-tag --title "Folioscope ${REF_NAME#v}" --notes "$notes" files/*/*
+            gh release create "$REF_NAME" --verify-tag --title "Leafcog ${REF_NAME#v}" --notes "$notes" files/*/*
           else
             tag="build-${RUN}"
-            gh release create "$tag" --prerelease --target "$SHA" --title "Folioscope ${VERSION} build ${RUN} (unsigned, from ${REF_NAME})" --notes "$notes" files/*/*
+            gh release create "$tag" --prerelease --target "$SHA" --title "Leafcog ${VERSION} build ${RUN} (unsigned, from ${REF_NAME})" --notes "$notes" files/*/*
           fi
