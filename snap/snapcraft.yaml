@@ -1,0 +1,87 @@
+# Leafcog as a Linux snap, built by .github/workflows/snap.yml and buildable as is by Snapcraft's
+# "Build from GitHub". It repackages the Linux build that "Build apps" publishes on the GitHub
+# release for the version in Cargo.toml (leafcog-<version>-linux-<arch>.tar.gz), so the snap and
+# the other downloads are the same program. Release on GitHub first, then build the snap.
+name: leafcog
+title: Leafcog
+base: core24
+adopt-info: leafcog
+summary: Read, organize, combine, split and secure PDFs, and capture pages
+description: |
+  Leafcog is a fast, private PDF workbench that runs entirely on your computer.
+
+  - Read PDFs in single or two-page view, with a light and a dark theme
+  - Capture and Export: save a page, a page range or a selected area as a
+    high-resolution PNG or JPEG, rendered straight from the PDF
+  - Organize pages: rotate, delete, insert, reorder, split and combine files
+  - Comment, highlight, draw, fill in forms and sign
+  - Edit text and images, redact, add watermarks, headers and page numbers
+  - Protect with a password, compress, and recognize text in scans (OCR)
+
+  No account, no telemetry and no cloud processing. Leafcog is open source
+  and based on PDFKraft.
+grade: stable
+confinement: strict
+license: MIT OR Apache-2.0
+icon: assets/app-icon/hicolor/256x256/apps/io.leafcog.Leafcog.png
+website: https://github.com/theraghavraman/leafcog
+source-code: https://github.com/theraghavraman/leafcog
+issues: https://github.com/theraghavraman/leafcog/issues
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  leafcog:
+    command: bin/pdfkraft
+    desktop: share/applications/io.leafcog.Leafcog.desktop
+    common-id: io.leafcog.Leafcog
+    extensions: [gnome]
+    plugs:
+      - home            # open and save PDFs in your home folder
+      - removable-media # PDFs on USB drives and disks under /media and /mnt
+      - cups            # printing
+  cli:
+    command: bin/pdfkraft-cli
+    plugs:
+      - home
+      - removable-media
+
+parts:
+  leafcog:
+    plugin: nil
+    source: .
+    build-packages:
+      - curl
+      - python3
+    stage-packages:
+      # winit loads these at run time; the GNOME runtime does not ship the X11 ones.
+      - libxkbcommon-x11-0
+      - libxcursor1
+      - libxi6
+      - libxrandr2
+    override-pull: |
+      set -eu
+      craftctl default
+      version="$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml","rb"))["workspace"]["package"]["version"])')"
+      case "$CRAFT_ARCH_BUILD_FOR" in
+        amd64) arch=x86_64 ;;
+        arm64) arch=aarch64 ;;
+        *) echo "no Leafcog Linux build for $CRAFT_ARCH_BUILD_FOR" >&2; exit 1 ;;
+      esac
+      url="https://github.com/theraghavraman/leafcog/releases/download/v${version}/leafcog-${version}-linux-${arch}.tar.gz"
+      echo "Leafcog $version from $url"
+      rm -rf release && mkdir release
+      curl --proto '=https' -fsSL --retry 3 "$url" | tar -xz -C release --strip-components=1
+      test -x release/bin/pdfkraft
+      craftctl set version="$version"
+    override-build: |
+      set -eu
+      cp -a release/. "$CRAFT_PART_INSTALL/"
+      desktop="$CRAFT_PART_INSTALL/share/applications/io.leafcog.Leafcog.desktop"
+      sed -i \
+        -e 's|^Exec=.*|Exec=leafcog %U|' \
+        -e '/^TryExec=/d' \
+        -e 's|^Icon=.*|Icon=${SNAP}/share/icons/hicolor/256x256/apps/io.leafcog.Leafcog.png|' \
+        "$desktop"

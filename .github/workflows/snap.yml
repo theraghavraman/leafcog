@@ -1,0 +1,101 @@
+name: Build snap
+
+# Builds the Leafcog snap (snap/snapcraft.yaml) for amd64 and arm64, installs it, starts the app
+# under a virtual display and keeps a screenshot. The snap repackages the GitHub release for the
+# version in Cargo.toml, so it runs after "Build apps" has published that release.
+#
+# Nothing goes to the Snap Store unless a manual run is started with "Upload to the Snap Store"
+# ticked. That needs the SNAPCRAFT_STORE_CREDENTIALS repository secret (from
+# `snapcraft export-login --snaps leafcog --acls package_access,package_push,package_release -`).
+
+on:
+  release:
+    types: [published]
+  pull_request:
+    paths:
+      - "snap/**"
+      - ".github/workflows/snap.yml"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Upload to the Snap Store"
+        type: boolean
+        default: false
+      channel:
+        description: "Store channel to release to"
+        type: choice
+        options: [edge, beta, candidate, stable]
+        default: edge
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Snap ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: snapcore/action-build@3bdaa03e1ba6bf59a65f84a751d943d549a54e79 # v1
+        id: build
+      - name: Install the snap and start Leafcog
+        env:
+          SNAP_FILE: ${{ steps.build.outputs.snap }}
+        run: |
+          set -eux
+          ls -la "$SNAP_FILE"
+          sudo snap install --dangerous "$SNAP_FILE"
+          snap info --verbose "$SNAP_FILE" | head -20
+          leafcog.cli --version
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb imagemagick
+          Xvfb :99 -screen 0 1600x1000x24 &
+          sleep 2
+          DISPLAY=:99 leafcog > snap-app.log 2>&1 &
+          sleep 25
+          DISPLAY=:99 import -window root "snap-${{ matrix.arch }}.png"
+          cat snap-app.log
+          pgrep -f 'bin/pdfkraft' > /dev/null || { echo "Leafcog exited"; exit 1; }
+          if grep -E 'panicked|could not be loaded' snap-app.log; then exit 1; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: leafcog-snap-${{ matrix.arch }}
+          path: |
+            ${{ steps.build.outputs.snap }}
+            snap-*.png
+            snap-app.log
+          compression-level: 0
+          if-no-files-found: warn
+
+  publish:
+    name: Upload to the Snap Store (${{ matrix.arch }})
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        arch: [amd64, arm64]
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: leafcog-snap-${{ matrix.arch }}
+          path: snap-out
+      - name: Find the snap
+        id: snap
+        run: echo "path=$(ls snap-out/*.snap)" >> "$GITHUB_OUTPUT"
+      - uses: snapcore/action-publish@214b86e5ca036ead1668c79afb81e550e6c54d40 # v1
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+        with:
+          snap: ${{ steps.snap.outputs.path }}
+          release: ${{ inputs.channel }}
